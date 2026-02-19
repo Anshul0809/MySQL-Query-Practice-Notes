@@ -1,0 +1,36 @@
+My sql 15-12-2025
+In and not in operator 
+;-in operator work when some data included inside in where as not in operator work when given data are not include.
+IN operator example
+-select * from student where city in ("Bhopal","indore");
+not in 
+-select * from student where city not in ("Bhopal","indore");
+
+pattern matching operator
+like operator:- it is a pattern matching operator this operator find records according to pattern.
+this operator has two parameter % and _(underscore).
+percentage (%) is used to drop multiple character where _(underscore) is used to drop one character at a time.
+Answer- select * from student where name like 'a%';
+       -select * from student where name like '_n%';
+       -select * from student where name like '%a_';
+
+
+order by clause :
+this clause is used to display data ascendind or descending order ,to display descending order we can use desc keyword for display ascending order we can use asc keyword. by default it display ascending order 
+example
+-select * from student order by name ;
+-select * from student order by name asc;
+-select * from student order by name desc;
+-select * from student order by rollno desc;
+-select * from student order by city ;
+-select * from student order by city,class ;
+-select * from student order by city ,class desc;
+
+
+
+
+
+
+
+        
+

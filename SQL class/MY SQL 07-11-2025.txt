@@ -1,0 +1,196 @@
+MY SQL 07-11-2025
+Window function
+
+create table employee (name varchar(10), age int, department varchar(15),  salary int);
+
+ insert into employee values('Ramesh', 20, 'Finance', 50000),
+                                               ('Suresh', 22, 'Finance', 50000),
+		            ('Ram', 28, 'Finance', 20000),
+       		            ('Deep', 25, 'Sales', 30000),
+		            ('Pradeep', 22, 'Sales', 20000);
+
+mysql> use sqll4pm;
+ERROR 1049 (42000): Unknown database 'sqll4pm'
+mysql> use sql4pm;
+Database changed
+mysql> create table employee (name varchar(10), age int, department varchar(15),  salary int);
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> insert into employee values('Ramesh', 20, 'Finance', 50000),
+    ->                                                ('Suresh', 22, 'Finance', 50000),
+    ->                      ('Ram', 28, 'Finance', 20000),
+    ->                              ('Deep', 25, 'Sales', 30000),
+    ->                      ('Pradeep', 22, 'Sales', 20000);
+Query OK, 5 rows affected (0.02 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from employee
+    -> ;
++---------+------+------------+--------+
+| name    | age  | department | salary |
++---------+------+------------+--------+
+| Ramesh  |   20 | Finance    |  50000 |
+| Suresh  |   22 | Finance    |  50000 |
+| Ram     |   28 | Finance    |  20000 |
+| Deep    |   25 | Sales      |  30000 |
+| Pradeep |   22 | Sales      |  20000 |
++---------+------+------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select department ,avg(salary),from employee group by department;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from employee group by department' at line 1
+mysql> select department ,avg(salary) from employee group by department;
++------------+-------------+
+| department | avg(salary) |
++------------+-------------+
+| Finance    |  40000.0000 |
+| Sales      |  25000.0000 |
++------------+-------------+
+2 rows in set (0.01 sec)
+
+mysql> select name,age,department,
+    -> avg(salary) over (partition by department) from employee;
++---------+------+------------+--------------------------------------------+
+| name    | age  | department | avg(salary) over (partition by department) |
++---------+------+------------+--------------------------------------------+
+| Ramesh  |   20 | Finance    |                                 40000.0000 |
+| Suresh  |   22 | Finance    |                                 40000.0000 |
+| Ram     |   28 | Finance    |                                 40000.0000 |
+| Deep    |   25 | Sales      |                                 25000.0000 |
+| Pradeep |   22 | Sales      |                                 25000.0000 |
++---------+------+------------+--------------------------------------------+
+5 rows in set (0.01 sec)
+
+mysql> select department sum(salary) from employee group by department;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'sum(salary) from employee group by department' at line 1
+mysql> select department ,sum(salary) from employee group by department;
++------------+-------------+
+| department | sum(salary) |
++------------+-------------+
+| Finance    |      120000 |
+| Sales      |       50000 |
++------------+-------------+
+2 rows in set (0.00 sec)
+
+mysql> select name, age, department,
+    -> sum(salary) over (partition by deparment) as "total salary" from employee;
+ERROR 1054 (42S22): Unknown column 'deparment' in 'window partition by'
+mysql> select name, age, department,
+    -> sum(salary) over (partition by department) as "total salary" from employee;
++---------+------+------------+--------------+
+| name    | age  | department | total salary |
++---------+------+------------+--------------+
+| Ramesh  |   20 | Finance    |       120000 |
+| Suresh  |   22 | Finance    |       120000 |
+| Ram     |   28 | Finance    |       120000 |
+| Deep    |   25 | Sales      |        50000 |
+| Pradeep |   22 | Sales      |        50000 |
++---------+------+------------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> select name, age, department,
+    -> max(salary) over (partition by department) as "total salary" from employee;
++---------+------+------------+--------------+
+| name    | age  | department | total salary |
++---------+------+------------+--------------+
+| Ramesh  |   20 | Finance    |        50000 |
+| Suresh  |   22 | Finance    |        50000 |
+| Ram     |   28 | Finance    |        50000 |
+| Deep    |   25 | Sales      |        30000 |
+| Pradeep |   22 | Sales      |        30000 |
++---------+------+------------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> select name, age, department,
+    -> min(salary) over (partition by department) as "total salary" from employee;
++---------+------+------------+--------------+
+| name    | age  | department | total salary |
++---------+------+------------+--------------+
+| Ramesh  |   20 | Finance    |        20000 |
+| Suresh  |   22 | Finance    |        20000 |
+| Ram     |   28 | Finance    |        20000 |
+| Deep    |   25 | Sales      |        20000 |
+| Pradeep |   22 | Sales      |        20000 |
++---------+------+------------+--------------+
+5 rows in set (0.01 sec)
+
+mysql> select name, age, department,
+    -> count(salary) over (partition by department) as "total salary" from employee;
++---------+------+------------+--------------+
+| name    | age  | department | total salary |
++---------+------+------------+--------------+
+| Ramesh  |   20 | Finance    |            3 |
+| Suresh  |   22 | Finance    |            3 |
+| Ram     |   28 | Finance    |            3 |
+| Deep    |   25 | Sales      |            2 |
+| Pradeep |   22 | Sales      |            2 |
++---------+------+------------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> ^C
+mysql> select name, department,salary,
+    -> rank() over(partition by department order  by salary desc) as emp_rank
+    -> from employee;
++---------+------------+--------+----------+
+| name    | department | salary | emp_rank |
++---------+------------+--------+----------+
+| Ramesh  | Finance    |  50000 |        1 |
+| Suresh  | Finance    |  50000 |        1 |
+| Ram     | Finance    |  20000 |        3 |
+| Deep    | Sales      |  30000 |        1 |
+| Pradeep | Sales      |  20000 |        2 |
++---------+------------+--------+----------+
+5 rows in set (0.00 sec)
+
+mysql> select name, department,salary,
+    -> dense_rank() over(partition by department order  by salary desc) as emp_rank
+    -> from employee;
++---------+------------+--------+----------+
+| name    | department | salary | emp_rank |
++---------+------------+--------+----------+
+| Ramesh  | Finance    |  50000 |        1 |
+| Suresh  | Finance    |  50000 |        1 |
+| Ram     | Finance    |  20000 |        2 |
+| Deep    | Sales      |  30000 |        1 |
+| Pradeep | Sales      |  20000 |        2 |
++---------+------------+--------+----------+
+5 rows in set (0.00 sec)
+
+mysql> ROE NUMBER^C
+mysql> select name, age, department,
+    -> row_number() over(partition by department order  by salary desc) as emp_rank
+    -> from employee;
++---------+------+------------+----------+
+| name    | age  | department | emp_rank |
++---------+------+------------+----------+
+| Ramesh  |   20 | Finance    |        1 |
+| Suresh  |   22 | Finance    |        2 |
+| Ram     |   28 | Finance    |        3 |
+| Deep    |   25 | Sales      |        1 |
+| Pradeep |   22 | Sales      |        2 |
++---------+------+------------+----------+
+5 rows in set (0.00 sec)
+
+mysql>
+
+
+
+
+
+
+
+
+EXPORT IMPORT DATABASE
+
+STEM FRIST-C:\Program Files\MySQL\MySQL Server 8.0\bin
+
+C:\Program Files\MySQL\MySQL Server 8.0\bin>MYSQLdump -u root -p sys > c:\MYSQLEXCOPY\sys2.sql;
+Enter password: *******
+mysqldump: Couldn't find table: ";"
+
+C:\Program Files\MySQL\MySQL Server 8.0\bin>MYSQLdump -u root -p sys > c:\MYSQLEXCOPY\sys2.sql
+Enter password: *******
+
+C:\Program Files\MySQL\MySQL Server 8.0\bin>
+
+

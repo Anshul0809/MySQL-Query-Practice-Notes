@@ -1,0 +1,223 @@
+MYSQL 03-01-2026
+
+GROUP by 
+group by clause is used to displays data according to group this clause has various function they are called group by function like . sum (),max(),min(),count(),avg(),
+
+Having; having clause is use to define condition with group by .this keyword basically used to define condition with aggregate function.
+
+mysql> use Anshul;
+Database changed
+mysql> create table product (pno varchar(10),name varchar(10),qty int,rate int,total int);
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> insert into product(pno,name,qty,rate) values('p001','mouse',3,200);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into product(pno,name,qty,rate) values('p002','printer',2,700);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into product(pno,name,qty,rate) values('p001','mouse',5,180);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into product(pno,name,qty,rate) values('p003','moniter',6,3200);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into product(pno,name,qty,rate) values('p001','mouse',10,170);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into product(pno,name,qty,rate) values('p002','printer',1,3800);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into product(pno,name,qty,rate) values('p001','mouse',8,210);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into product(pno,name,qty,rate) values('p003','moniter',2,3000);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> select * from product;
++------+---------+------+------+-------+
+| pno  | name    | qty  | rate | total |
++------+---------+------+------+-------+
+| p001 | mouse   |    3 |  200 |  NULL |
+| p002 | printer |    2 |  700 |  NULL |
+| p001 | mouse   |    5 |  180 |  NULL |
+| p003 | moniter |    6 | 3200 |  NULL |
+| p001 | mouse   |   10 |  170 |  NULL |
+| p002 | printer |    1 | 3800 |  NULL |
+| p001 | mouse   |    8 |  210 |  NULL |
+| p003 | moniter |    2 | 3000 |  NULL |
++------+---------+------+------+-------+
+8 rows in set (0.01 sec)
+
+mysql> update product
+    -> set rate=2700
+    -> where rate=700;
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from product;
++------+---------+------+------+-------+
+| pno  | name    | qty  | rate | total |
++------+---------+------+------+-------+
+| p001 | mouse   |    3 |  200 |  NULL |
+| p002 | printer |    2 | 2700 |  NULL |
+| p001 | mouse   |    5 |  180 |  NULL |
+| p003 | moniter |    6 | 3200 |  NULL |
+| p001 | mouse   |   10 |  170 |  NULL |
+| p002 | printer |    1 | 3800 |  NULL |
+| p001 | mouse   |    8 |  210 |  NULL |
+| p003 | moniter |    2 | 3000 |  NULL |
++------+---------+------+------+-------+
+8 rows in set (0.00 sec)
+
+mysql> update product set total=qty * rate;
+Query OK, 8 rows affected (0.02 sec)
+Rows matched: 8  Changed: 8  Warnings: 0
+
+mysql> select * from product;
++------+---------+------+------+-------+
+| pno  | name    | qty  | rate | total |
++------+---------+------+------+-------+
+| p001 | mouse   |    3 |  200 |   600 |
+| p002 | printer |    2 | 2700 |  5400 |
+| p001 | mouse   |    5 |  180 |   900 |
+| p003 | moniter |    6 | 3200 | 19200 |
+| p001 | mouse   |   10 |  170 |  1700 |
+| p002 | printer |    1 | 3800 |  3800 |
+| p001 | mouse   |    8 |  210 |  1680 |
+| p003 | moniter |    2 | 3000 |  6000 |
++------+---------+------+------+-------+
+8 rows in set (0.00 sec)
+
+mysql> select sum(total) from product;
++------------+
+| sum(total) |
++------------+
+|      39280 |
++------------+
+1 row in set (0.01 sec)
+
+mysql> select sum(total) as "total amount"from product;
++--------------+
+| total amount |
++--------------+
+|        39280 |
++--------------+
+1 row in set (0.01 sec)
+
+mysql> select sum (total) from product group by name;
+ERROR 1630 (42000): FUNCTION anshul.sum does not exist. Check the 'Function Name Parsing and Resolution' section in the Reference Manual
+mysql> select sum(total) from product group by name;
++------------+
+| sum(total) |
++------------+
+|       4880 |
+|       9200 |
+|      25200 |
++------------+
+3 rows in set (0.01 sec)
+
+mysql> select name, sum(total) from product group by name;
++---------+------------+
+| name    | sum(total) |
++---------+------------+
+| mouse   |       4880 |
+| printer |       9200 |
+| moniter |      25200 |
++---------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from product;
++------+---------+------+------+-------+
+| pno  | name    | qty  | rate | total |
++------+---------+------+------+-------+
+| p001 | mouse   |    3 |  200 |   600 |
+| p002 | printer |    2 | 2700 |  5400 |
+| p001 | mouse   |    5 |  180 |   900 |
+| p003 | moniter |    6 | 3200 | 19200 |
+| p001 | mouse   |   10 |  170 |  1700 |
+| p002 | printer |    1 | 3800 |  3800 |
+| p001 | mouse   |    8 |  210 |  1680 |
+| p003 | moniter |    2 | 3000 |  6000 |
++------+---------+------+------+-------+
+8 rows in set (0.00 sec)
+
+mysql> select pno,name,sum(total) from product group by name;
+ERROR 1055 (42000): Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'anshul.product.pno' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+mysql> select pno,name,sum(total) from product group by name,pno;
++------+---------+------------+
+| pno  | name    | sum(total) |
++------+---------+------------+
+| p001 | mouse   |       4880 |
+| p002 | printer |       9200 |
+| p003 | moniter |      25200 |
++------+---------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select name, sum(total) from product group by name where sum(total)=>5000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'where sum(total)=>5000' at line 1
+mysql> select name, sum(total) from product group by name having sum(total)=>5000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '=>5000' at line 1
+mysql> select name, sum(total) from product group by name having sum(total)>=5000;
++---------+------------+
+| name    | sum(total) |
++---------+------------+
+| printer |       9200 |
+| moniter |      25200 |
++---------+------------+
+2 rows in set (0.01 sec)
+
+mysql> select name, sum(total) from product group by name having where qty * rate >=5000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'where qty * rate >=5000' at line 1
+mysql> select name, sum(total) from product group by name having where qty*rate >=5000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'where qty*rate >=5000' at line 1
+mysql> select name, sum(total) from product group by name having sum(total)>=5000;
++---------+------------+
+| name    | sum(total) |
++---------+------------+
+| printer |       9200 |
+| moniter |      25200 |
++---------+------------+
+2 rows in set (0.00 sec)
+
+mysql> select name, count(total) from product group by name;
++---------+--------------+
+| name    | count(total) |
++---------+--------------+
+| mouse   |            4 |
+| printer |            2 |
+| moniter |            2 |
++---------+--------------+
+3 rows in set (0.00 sec)
+
+mysql> select name, avg(total) from product group by name;
++---------+------------+
+| name    | avg(total) |
++---------+------------+
+| mouse   |  1220.0000 |
+| printer |  4600.0000 |
+| moniter | 12600.0000 |
++---------+------------+
+3 rows in set (0.01 sec)
+
+mysql> select name, max(total) from product group by name;
++---------+------------+
+| name    | max(total) |
++---------+------------+
+| mouse   |       1700 |
+| printer |       5400 |
+| moniter |      19200 |
++---------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select name, min(total) from product group by name;
++---------+------------+
+| name    | min(total) |
++---------+------------+
+| mouse   |        600 |
+| printer |       3800 |
+| moniter |       6000 |
++---------+------------+
+3 rows in set (0.02 sec)
+
+mysql>

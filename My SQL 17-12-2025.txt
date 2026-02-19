@@ -1,0 +1,143 @@
+My SQL 17-12-2025
+
+select all data - to select all records all data from table we can use 
+syntex-select * from table name 
+example-select * from emp;
+
+select particular fields -to select particular column from table we can use 
+syntex- select colu.name,col,name from table name 
+example-select empno,name from emp;
+
+where clause-where clause is used to find records according to condition using thos keyword we can define any type of condition 
+syntex-- sql statement where condition;
+exp-select * from emp where empno=103;
+
+
+mysql> select * from emp;
+ERROR 1046 (3D000): No database selected
+mysql> use Anshul;
+Database changed
+mysql> select * from emp;
++-------+--------+---------+----------+--------+
+| empno | name   | dept    | city     | salary |
++-------+--------+---------+----------+--------+
+|   101 | rachit | admin   | bhopal   |  26500 |
+|   102 | ramesh | hr      | indore   |  78500 |
+|   103 | manju  | finance | indore   |  13500 |
+|   104 | rahul  | finance | indore   |  89500 |
+|   105 | ankit  | hr      | jabalpur |  55500 |
+|   106 | anurag | admin   | bhopal   |  65500 |
+|   107 | pankaj | finance | satna    |  95500 |
+|   108 | mayank | hr      | jabalpur |  90500 |
+|   109 | tohid  | sales   | jabalpur |  90000 |
++-------+--------+---------+----------+--------+
+9 rows in set (0.00 sec)
+
+mysql> select * from where empno=103;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'where empno=103' at line 1
+mysql> select * from emp where empno=103;
++-------+-------+---------+--------+--------+
+| empno | name  | dept    | city   | salary |
++-------+-------+---------+--------+--------+
+|   103 | manju | finance | indore |  13500 |
++-------+-------+---------+--------+--------+
+1 row in set (0.00 sec)
+
+mysql> select name from emp where dept=admin;
+ERROR 1054 (42S22): Unknown column 'admin' in 'where clause'
+mysql> select name from emp where dept="admin";
++--------+
+| name   |
++--------+
+| rachit |
+| anurag |
++--------+
+2 rows in set (0.01 sec)
+
+mysql> select * from emp where salary>5000;
++-------+--------+---------+----------+--------+
+| empno | name   | dept    | city     | salary |
++-------+--------+---------+----------+--------+
+|   101 | rachit | admin   | bhopal   |  26500 |
+|   102 | ramesh | hr      | indore   |  78500 |
+|   103 | manju  | finance | indore   |  13500 |
+|   104 | rahul  | finance | indore   |  89500 |
+|   105 | ankit  | hr      | jabalpur |  55500 |
+|   106 | anurag | admin   | bhopal   |  65500 |
+|   107 | pankaj | finance | satna    |  95500 |
+|   108 | mayank | hr      | jabalpur |  90500 |
+|   109 | tohid  | sales   | jabalpur |  90000 |
++-------+--------+---------+----------+--------+
+9 rows in set (0.01 sec)
+
+mysql> select * from emp where cityh=bhopal;
+ERROR 1054 (42S22): Unknown column 'cityh' in 'where clause'
+mysql> select * from emp where city="bhopal";
++-------+--------+-------+--------+--------+
+| empno | name   | dept  | city   | salary |
++-------+--------+-------+--------+--------+
+|   101 | rachit | admin | bhopal |  26500 |
+|   106 | anurag | admin | bhopal |  65500 |
++-------+--------+-------+--------+--------+
+2 rows in set (0.00 sec)
+
+mysql> select * from emp where city="indore";
++-------+--------+---------+--------+--------+
+| empno | name   | dept    | city   | salary |
++-------+--------+---------+--------+--------+
+|   102 | ramesh | hr      | indore |  78500 |
+|   103 | manju  | finance | indore |  13500 |
+|   104 | rahul  | finance | indore |  89500 |
++-------+--------+---------+--------+--------+
+3 rows in set (0.01 sec)
+
+mysql> SELECT name .empno,dept from emp where dept="finance";
+ERROR 1054 (42S22): Unknown column 'name.empno' in 'field list'
+mysql> SELECT name ,empno,dept from emp where dept="finance";
++--------+-------+---------+
+| name   | empno | dept    |
++--------+-------+---------+
+| manju  |   103 | finance |
+| rahul  |   104 | finance |
+| pankaj |   107 | finance |
++--------+-------+---------+
+3 rows in set (0.00 sec)
+
+mysql> select * from emp where salary <40000;
++-------+--------+---------+--------+--------+
+| empno | name   | dept    | city   | salary |
++-------+--------+---------+--------+--------+
+|   101 | rachit | admin   | bhopal |  26500 |
+|   103 | manju  | finance | indore |  13500 |
++-------+--------+---------+--------+--------+
+2 rows in set (0.00 sec)
+
+mysql> select name,dept,city from emp where empno=107;
++--------+---------+-------+
+| name   | dept    | city  |
++--------+---------+-------+
+| pankaj | finance | satna |
++--------+---------+-------+
+1 row in set (0.00 sec)
+
+mysql> select name,city from emp where city="jabalpur";
++--------+----------+
+| name   | city     |
++--------+----------+
+| ankit  | jabalpur |
+| mayank | jabalpur |
+| tohid  | jabalpur |
++--------+----------+
+3 rows in set (0.00 sec)
+
+mysql> select empno,name,dept from emp where dept="finance";
++-------+--------+---------+
+| empno | name   | dept    |
++-------+--------+---------+
+|   103 | manju  | finance |
+|   104 | rahul  | finance |
+|   107 | pankaj | finance |
++-------+--------+---------+
+3 rows in set (0.00 sec)
+
+mysql>

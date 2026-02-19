@@ -1,0 +1,234 @@
+MYSQL 31-12-2025
+
+SQLALTER TABLE Statment 
+the alter statement is used to add delete or modify column is an existing table .
+the alter table statement is also used to add and drop various constraints on an existing table 
+
+#ALTER TABLE -ADD column 
+to add a column in a table use following syntax.
+
+ALTER TABLE table_name
+ADD column_name  datatype .
+
+ALTER TABLE _DROP COLUMN
+#to delete a column in a table ,use the following syntax (notice that some database system dont allow deleting a column):
+
+ALTER TABLE table_name
+DROP COLUMN column_name 
+
+ALTER TABLE_RENAME COLUMN
+#to rename a column in a table ,use the following syntax
+ALTER TABLE table_name
+RENAME COLUMN old_name to new_name;
+
+ALTER TABLE_ALTER/MODIFY DATATYPE
+#to change the datattype of a column in a table ,use the following syntax:
+
+ALTER TABLE table_name
+MODIFY COLUMN column_name datatype;
+
+ALTER TABLE persons
+MODIFY COLUMN age int not null:
+
+mysql> use Anshul;
+Database changed
+mysql> select * from employee;
++-------+----------+---------+------------+--------+
+| empno | name     | dept    | doj        | salary |
++-------+----------+---------+------------+--------+
+|   101 | alok     | finance | 2020-11-23 |  34500 |
+|   102 | unnati   | hr      | 2020-01-02 |  45000 |
+|   103 | shreedhi | hr      | 2024-05-22 |  55000 |
+|   104 | satyanam | sales   | 2025-11-01 |  23000 |
+|   105 | shraddha | admin   | 2021-10-05 |  63000 |
+|   106 | danish   | account | 2018-08-26 |  78000 |
+|   107 | shreya   | admin   | 2025-01-01 |  48000 |
+|   108 | kartik   | sales   | 2020-06-17 |  26000 |
+|   109 | rohan    | account | 2020-06-11 |  86000 |
+|   110 | abhay    | finance | 2025-12-10 |  34500 |
+|   110 | aabha    | finance | 2025-12-09 |  34500 |
++-------+----------+---------+------------+--------+
+11 rows in set (0.02 sec)
+
+mysql> show tables;
++------------------+
+| Tables_in_anshul |
++------------------+
+| emp              |
+| employee         |
+| student          |
++------------------+
+3 rows in set (0.10 sec)
+
+mysql> select * from student;
++--------+----------+----------+--------+-------+
+| rollno | name     | city     | fees   | class |
++--------+----------+----------+--------+-------+
+|    111 | ramit    | bhopal   |  34500 | btech |
+|    112 | chandini | bhopal   |  23000 | mtech |
+|    113 | vishal   | indore   |  45000 | btech |
+|    114 | ankit    | ujjain   |  55000 | msc   |
+|    115 | sanjay   | indore   |  26500 | msc   |
+|    116 | rohan    | satna    |  76500 | btech |
+|    117 | mayank   | jabalpur |  12500 | mtech |
+|    118 | anurag   | jabalpur |  45000 | mcom  |
+|    119 | pankaj   | satna    | 453000 | btech |
++--------+----------+----------+--------+-------+
+9 rows in set (0.03 sec)
+
+mysql> alter table student add column fee int;
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from student;
++--------+----------+----------+--------+-------+------+
+| rollno | name     | city     | fees   | class | fee  |
++--------+----------+----------+--------+-------+------+
+|    111 | ramit    | bhopal   |  34500 | btech | NULL |
+|    112 | chandini | bhopal   |  23000 | mtech | NULL |
+|    113 | vishal   | indore   |  45000 | btech | NULL |
+|    114 | ankit    | ujjain   |  55000 | msc   | NULL |
+|    115 | sanjay   | indore   |  26500 | msc   | NULL |
+|    116 | rohan    | satna    |  76500 | btech | NULL |
+|    117 | mayank   | jabalpur |  12500 | mtech | NULL |
+|    118 | anurag   | jabalpur |  45000 | mcom  | NULL |
+|    119 | pankaj   | satna    | 453000 | btech | NULL |
++--------+----------+----------+--------+-------+------+
+9 rows in set (0.00 sec)
+
+mysql> alter table student drop column fee;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from student ;
++--------+----------+----------+--------+-------+
+| rollno | name     | city     | fees   | class |
++--------+----------+----------+--------+-------+
+|    111 | ramit    | bhopal   |  34500 | btech |
+|    112 | chandini | bhopal   |  23000 | mtech |
+|    113 | vishal   | indore   |  45000 | btech |
+|    114 | ankit    | ujjain   |  55000 | msc   |
+|    115 | sanjay   | indore   |  26500 | msc   |
+|    116 | rohan    | satna    |  76500 | btech |
+|    117 | mayank   | jabalpur |  12500 | mtech |
+|    118 | anurag   | jabalpur |  45000 | mcom  |
+|    119 | pankaj   | satna    | 453000 | btech |
++--------+----------+----------+--------+-------+
+9 rows in set (0.00 sec)
+
+mysql> alter table student rename column class to subject;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from student ;
++--------+----------+----------+--------+---------+
+| rollno | name     | city     | fees   | subject |
++--------+----------+----------+--------+---------+
+|    111 | ramit    | bhopal   |  34500 | btech   |
+|    112 | chandini | bhopal   |  23000 | mtech   |
+|    113 | vishal   | indore   |  45000 | btech   |
+|    114 | ankit    | ujjain   |  55000 | msc     |
+|    115 | sanjay   | indore   |  26500 | msc     |
+|    116 | rohan    | satna    |  76500 | btech   |
+|    117 | mayank   | jabalpur |  12500 | mtech   |
+|    118 | anurag   | jabalpur |  45000 | mcom    |
+|    119 | pankaj   | satna    | 453000 | btech   |
++--------+----------+----------+--------+---------+
+9 rows in set (0.00 sec)
+
+mysql> alter table student rename column subject to class;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from student;
++--------+----------+----------+--------+-------+
+| rollno | name     | city     | fees   | class |
++--------+----------+----------+--------+-------+
+|    111 | ramit    | bhopal   |  34500 | btech |
+|    112 | chandini | bhopal   |  23000 | mtech |
+|    113 | vishal   | indore   |  45000 | btech |
+|    114 | ankit    | ujjain   |  55000 | msc   |
+|    115 | sanjay   | indore   |  26500 | msc   |
+|    116 | rohan    | satna    |  76500 | btech |
+|    117 | mayank   | jabalpur |  12500 | mtech |
+|    118 | anurag   | jabalpur |  45000 | mcom  |
+|    119 | pankaj   | satna    | 453000 | btech |
++--------+----------+----------+--------+-------+
+9 rows in set (0.00 sec)
+
+mysql> desc student;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| rollno | int         | YES  |     | NULL    |       |
+| name   | varchar(50) | YES  |     | NULL    |       |
+| city   | varchar(50) | YES  |     | NULL    |       |
+| fees   | int         | YES  |     | NULL    |       |
+| class  | varchar(50) | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+5 rows in set (0.01 sec)
+
+mysql> alter table student modify column name varchar(20);
+Query OK, 9 rows affected (0.10 sec)
+Records: 9  Duplicates: 0  Warnings: 0
+
+mysql> alter table student modify column name varchar(5);
+ERROR 1265 (01000): Data truncated for column 'name' at row 2
+mysql> alter table student modify column rollno varchar(10);
+Query OK, 9 rows affected (0.10 sec)
+Records: 9  Duplicates: 0  Warnings: 0
+
+mysql> alter table student modify column rollno int(10);
+Query OK, 9 rows affected, 1 warning (0.10 sec)
+Records: 9  Duplicates: 0  Warnings: 1
+
+mysql> alter table student modify column name int(10);
+ERROR 1366 (HY000): Incorrect integer value: 'ramit' for column 'name' at row 1
+mysql>
+mysql> desc student;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| rollno | int         | YES  |     | NULL    |       |
+| name   | varchar(20) | YES  |     | NULL    |       |
+| city   | varchar(50) | YES  |     | NULL    |       |
+| fees   | int         | YES  |     | NULL    |       |
+| class  | varchar(50) | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> alter table student mpodify column rollno int not null;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'mpodify column rollno int not null' at line 1
+mysql> alter table student modify column rollno int not null;
+Query OK, 0 rows affected (0.13 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| rollno | int         | NO   |     | NULL    |       |
+| name   | varchar(20) | YES  |     | NULL    |       |
+| city   | varchar(50) | YES  |     | NULL    |       |
+| fees   | int         | YES  |     | NULL    |       |
+| class  | varchar(50) | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> alter table student modify column rollno int ;
+Query OK, 0 rows affected (0.13 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| rollno | int         | YES  |     | NULL    |       |
+| name   | varchar(20) | YES  |     | NULL    |       |
+| city   | varchar(50) | YES  |     | NULL    |       |
+| fees   | int         | YES  |     | NULL    |       |
+| class  | varchar(50) | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql>

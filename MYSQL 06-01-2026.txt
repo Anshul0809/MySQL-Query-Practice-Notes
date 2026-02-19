@@ -1,0 +1,350 @@
+MYSQL 06-01-2026
+SELF join
+Natural join:-
+Cross join:-
+mysql> use Anshul;
+Database changed
+mysql> show tables
+    -> ;
++------------------+
+| Tables_in_anshul |
++------------------+
+| emp              |
+| employee         |
+| product          |
+| stu4             |
+| stu5             |
+| student          |
++------------------+
+6 rows in set (0.02 sec)
+
+mysql> select * from stu4;
++--------+---------+--------+
+| rollno | name    | class  |
++--------+---------+--------+
+|    111 | rachit  | b.tech |
+|    112 | chandni | m.tech |
+|    113 | vishal  | m.com  |
+|    114 | rohan   | m.com  |
++--------+---------+--------+
+4 rows in set (0.02 sec)
+
+mysql> select * from stu5;
++------+---------+--------+
+| sno  | name    | class  |
++------+---------+--------+
+|  111 | rachit  | b.tech |
+|  112 | chandni | m.tech |
+|  113 | vishal  | m.com  |
+|  114 | rohan   | m.com  |
++------+---------+--------+
+4 rows in set (0.01 sec)
+
+mysql> create table mysale(sno int,name varchar(10),qty int ,pno int, city varchar(10),pname varchar(10));
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> insert into mysale values(111,'manoj',456,106,'bhopal','mouse');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into mysale values(112,'samjay',532,112,'indore ','printer');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into mysale values(113,'manish',752,109,'rewa ','plotter');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into mysale values(114,'mayank',632,114,'ujjain ','moniter');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from mysale;
++------+--------+------+------+---------+---------+
+| sno  | name   | qty  | pno  | city    | pname   |
++------+--------+------+------+---------+---------+
+|  111 | manoj  |  456 |  106 | bhopal  | mouse   |
+|  112 | samjay |  532 |  112 | indore  | printer |
+|  113 | manish |  752 |  109 | rewa    | plotter |
+|  114 | mayank |  632 |  114 | ujjain  | moniter |
++------+--------+------+------+---------+---------+
+4 rows in set (0.00 sec)
+
+mysql> create table st1(rollno int,name varchar(10),class varchar(10));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into st1 values(111,'chandni','btech'),
+    -> (112,'mousam','mtech'),
+    -> (113,'nandani','bca'),
+    -> (114,'shreya ','msc');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> create table st1(sno int,marks int,result varchar(10));
+ERROR 1050 (42S01): Table 'st1' already exists
+mysql> create table st2(sno int,marks int,result varchar(10));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into st2 values(111,670,'pass'),
+    -> (112,340,'fail'),
+    -> (115,543,'fail'),
+    -> (116,863,'pass');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> select * from mysale;
++------+--------+------+------+---------+---------+
+| sno  | name   | qty  | pno  | city    | pname   |
++------+--------+------+------+---------+---------+
+|  111 | manoj  |  456 |  106 | bhopal  | mouse   |
+|  112 | samjay |  532 |  112 | indore  | printer |
+|  113 | manish |  752 |  109 | rewa    | plotter |
+|  114 | mayank |  632 |  114 | ujjain  | moniter |
++------+--------+------+------+---------+---------+
+4 rows in set (0.00 sec)
+
+mysql> select A.sno,A.name,A.qty,B.pno,B.city,B.pname
+    -> from mysale A join mysale B on (A.sno=B.pno);
++------+--------+------+------+---------+---------+
+| sno  | name   | qty  | pno  | city    | pname   |
++------+--------+------+------+---------+---------+
+|  112 | samjay |  532 |  112 | indore  | printer |
+|  114 | mayank |  632 |  114 | ujjain  | moniter |
++------+--------+------+------+---------+---------+
+2 rows in set (0.00 sec)
+
+mysql> create table mycomp(empno int, name varchar(10),dept varchar(10),salary int);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> insert into mycomp values(111,'shreedhi','hr',5000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into mycomp values(111,'mousam','admin',3000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into mycomp values(112,'chandni','account',2000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into mycomp values(113,'unnati','sales',1500);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into mycomp values(114,'alok','admin',8000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from mycomp;
++-------+----------+---------+--------+
+| empno | name     | dept    | salary |
++-------+----------+---------+--------+
+|   111 | shreedhi | hr      |   5000 |
+|   111 | mousam   | admin   |   3000 |
+|   112 | chandni  | account |   2000 |
+|   113 | unnati   | sales   |   1500 |
+|   114 | alok     | admin   |   8000 |
++-------+----------+---------+--------+
+5 rows in set (0.00 sec)
+
+mysql> update mycomp set empno=115 where name='mousam';
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from mycomp;
++-------+----------+---------+--------+
+| empno | name     | dept    | salary |
++-------+----------+---------+--------+
+|   111 | shreedhi | hr      |   5000 |
+|   115 | mousam   | admin   |   3000 |
+|   112 | chandni  | account |   2000 |
+|   113 | unnati   | sales   |   1500 |
+|   114 | alok     | admin   |   8000 |
++-------+----------+---------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select A.name,A.salary as "heigher salary",B.name,B.salary as "lower salary"
+    -> from mycomp A join mycomp B on(A.salary>b.salary);
++----------+----------------+----------+--------------+
+| name     | heigher salary | name     | lower salary |
++----------+----------------+----------+--------------+
+| alok     |           8000 | shreedhi |         5000 |
+| alok     |           8000 | mousam   |         3000 |
+| shreedhi |           5000 | mousam   |         3000 |
+| alok     |           8000 | chandni  |         2000 |
+| mousam   |           3000 | chandni  |         2000 |
+| shreedhi |           5000 | chandni  |         2000 |
+| alok     |           8000 | unnati   |         1500 |
+| chandni  |           2000 | unnati   |         1500 |
+| mousam   |           3000 | unnati   |         1500 |
+| shreedhi |           5000 | unnati   |         1500 |
++----------+----------------+----------+--------------+
+10 rows in set (0.01 sec)
+
+mysql> select A.name,A.salary as "heigher salary",B.name,B.salary as "lower salary"
+    -> from mycomp A join mycomp B on(A.salary>b.salary) order by A.name;
++----------+----------------+----------+--------------+
+| name     | heigher salary | name     | lower salary |
++----------+----------------+----------+--------------+
+| alok     |           8000 | shreedhi |         5000 |
+| alok     |           8000 | mousam   |         3000 |
+| alok     |           8000 | chandni  |         2000 |
+| alok     |           8000 | unnati   |         1500 |
+| chandni  |           2000 | unnati   |         1500 |
+| mousam   |           3000 | chandni  |         2000 |
+| mousam   |           3000 | unnati   |         1500 |
+| shreedhi |           5000 | mousam   |         3000 |
+| shreedhi |           5000 | chandni  |         2000 |
+| shreedhi |           5000 | unnati   |         1500 |
++----------+----------------+----------+--------------+
+10 rows in set (0.00 sec)
+
+mysql> select * from mycomp;
++-------+----------+---------+--------+
+| empno | name     | dept    | salary |
++-------+----------+---------+--------+
+|   111 | shreedhi | hr      |   5000 |
+|   115 | mousam   | admin   |   3000 |
+|   112 | chandni  | account |   2000 |
+|   113 | unnati   | sales   |   1500 |
+|   114 | alok     | admin   |   8000 |
++-------+----------+---------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select * from st1;
++--------+---------+-------+
+| rollno | name    | class |
++--------+---------+-------+
+|    111 | chandni | btech |
+|    112 | mousam  | mtech |
+|    113 | nandani | bca   |
+|    114 | shreya  | msc   |
++--------+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> select * from st2;
++------+-------+--------+
+| sno  | marks | result |
++------+-------+--------+
+|  111 |   670 | pass   |
+|  112 |   340 | fail   |
+|  115 |   543 | fail   |
+|  116 |   863 | pass   |
++------+-------+--------+
+4 rows in set (0.00 sec)
+
+mysql> alter table st2 rename column sno to rollno;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from st1;
++--------+---------+-------+
+| rollno | name    | class |
++--------+---------+-------+
+|    111 | chandni | btech |
+|    112 | mousam  | mtech |
+|    113 | nandani | bca   |
+|    114 | shreya  | msc   |
++--------+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> select * from st2;
++--------+-------+--------+
+| rollno | marks | result |
++--------+-------+--------+
+|    111 |   670 | pass   |
+|    112 |   340 | fail   |
+|    115 |   543 | fail   |
+|    116 |   863 | pass   |
++--------+-------+--------+
+4 rows in set (0.00 sec)
+
+mysql> select * from st1 natural join st2;
++--------+---------+-------+-------+--------+
+| rollno | name    | class | marks | result |
++--------+---------+-------+-------+--------+
+|    111 | chandni | btech |   670 | pass   |
+|    112 | mousam  | mtech |   340 | fail   |
++--------+---------+-------+-------+--------+
+2 rows in set (0.00 sec)
+
+mysql> select * from st1;
++--------+---------+-------+
+| rollno | name    | class |
++--------+---------+-------+
+|    111 | chandni | btech |
+|    112 | mousam  | mtech |
+|    113 | nandani | bca   |
+|    114 | shreya  | msc   |
++--------+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> select * from st2;
++--------+-------+--------+
+| rollno | marks | result |
++--------+-------+--------+
+|    111 |   670 | pass   |
+|    112 |   340 | fail   |
+|    115 |   543 | fail   |
+|    116 |   863 | pass   |
++--------+-------+--------+
+4 rows in set (0.00 sec)
+
+mysql> select A.rollno,A.name,A.class,B.rollno,B.marks,B.result
+    -> from st1 A join st2 B using(rollno);
++--------+---------+-------+--------+-------+--------+
+| rollno | name    | class | rollno | marks | result |
++--------+---------+-------+--------+-------+--------+
+|    111 | chandni | btech |    111 |   670 | pass   |
+|    112 | mousam  | mtech |    112 |   340 | fail   |
++--------+---------+-------+--------+-------+--------+
+2 rows in set (0.00 sec)
+
+mysql> select * from st1 natural join st2;
++--------+---------+-------+-------+--------+
+| rollno | name    | class | marks | result |
++--------+---------+-------+-------+--------+
+|    111 | chandni | btech |   670 | pass   |
+|    112 | mousam  | mtech |   340 | fail   |
++--------+---------+-------+-------+--------+
+2 rows in set (0.00 sec)
+
+mysql> select * from st1;
++--------+---------+-------+
+| rollno | name    | class |
++--------+---------+-------+
+|    111 | chandni | btech |
+|    112 | mousam  | mtech |
+|    113 | nandani | bca   |
+|    114 | shreya  | msc   |
++--------+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> select * from st2;
++--------+-------+--------+
+| rollno | marks | result |
++--------+-------+--------+
+|    111 |   670 | pass   |
+|    112 |   340 | fail   |
+|    115 |   543 | fail   |
+|    116 |   863 | pass   |
++--------+-------+--------+
+4 rows in set (0.00 sec)
+
+mysql> select * from st1,st2;
++--------+---------+-------+--------+-------+--------+
+| rollno | name    | class | rollno | marks | result |
++--------+---------+-------+--------+-------+--------+
+|    114 | shreya  | msc   |    111 |   670 | pass   |
+|    113 | nandani | bca   |    111 |   670 | pass   |
+|    112 | mousam  | mtech |    111 |   670 | pass   |
+|    111 | chandni | btech |    111 |   670 | pass   |
+|    114 | shreya  | msc   |    112 |   340 | fail   |
+|    113 | nandani | bca   |    112 |   340 | fail   |
+|    112 | mousam  | mtech |    112 |   340 | fail   |
+|    111 | chandni | btech |    112 |   340 | fail   |
+|    114 | shreya  | msc   |    115 |   543 | fail   |
+|    113 | nandani | bca   |    115 |   543 | fail   |
+|    112 | mousam  | mtech |    115 |   543 | fail   |
+|    111 | chandni | btech |    115 |   543 | fail   |
+|    114 | shreya  | msc   |    116 |   863 | pass   |
+|    113 | nandani | bca   |    116 |   863 | pass   |
+|    112 | mousam  | mtech |    116 |   863 | pass   |
+|    111 | chandni | btech |    116 |   863 | pass   |
++--------+---------+-------+--------+-------+--------+
+16 rows in set (0.00 sec)
+
+mysql>
+Transalsction

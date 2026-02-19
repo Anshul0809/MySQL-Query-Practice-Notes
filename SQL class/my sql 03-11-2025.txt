@@ -1,0 +1,65 @@
+my sql 03-11-2025
+
+ insert into product (pno , name, qty, rate,total)
+     value
+     ('p001','mouse',4,150,600),
+     ('p002','printer',5,2500,12500),
+     ('p001','mouse',10,130,1300),
+     ('p003','plotter',2,5600,11200),
+     ('p002','printer',9,4500,40500),
+     ('p004','monitor',6,4400,26400),
+     ('p001','mouse',3,200,600),
+     ('p002','printer',4,5600,22400),
+     ('p004','moniter',8,2900,23200);
+select name,sum(total) from product group ny name ;
+select pno,name,sum(total) from product group by name ,pno,;
+select name, sum (total) from product group by name having sum(total)>=15000;
+select name, sum (total) from product group by name having sum(total)>=15000 order by name ;
+
+delimiter @
+select * from product @
+
+create procedure anshpro()
+begin
+select * from product ;
+end @
+
+delimiter ;
+call anshpro();
+
+drop procedure anshpro();
+
+delimiter &&
+create procedure mytab()
+begin
+select * from product limit 3;
+end &&
+
+delimiter;
+
+call mytab();
+
+
+delimiter #
+create procedure mytab3(in a int,in b int)
+begin
+select * from product limit a,b ;
+show tables;
+select * from st1;
+end #
+
+delimiter ;
+
+call mytab3(3,2);
+
+delimiter $
+create procedure mytab2() (in a int)
+begin
+select * from product limit a;
+end $
+ delimiter;
+call mytab(4);
+ 
+
+
+

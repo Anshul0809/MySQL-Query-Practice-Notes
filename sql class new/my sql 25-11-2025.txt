@@ -1,0 +1,30 @@
+my sql 25-11-2025
+
+select * from sql_t where city not in ('mumbai','pune')
+--and
+select * from sql_t where department='hr'and city='delhi';
+
+---between
+select * from sql_t where salary between 50000 and 70000;
+
+---order by select emp_name,salary from sql_t order by salary;
+---desc
+select emp-name,salary from sql_t order by salary desc;
+
+---groub by 
+select department,sum(salary) as total _salary from sql_t
+group by department ;
+ 
+select city ,avg(salary) as total salary from sql_t
+group by city;
+
+---limit
+select EMP_NAME,SALARY from sql-t order by salary desc limit 3;
+
+---off set
+select EMP_NAME,SALARY from sql-t order by salary desc limit 1 offset 1;
+
+
+
+
+ 

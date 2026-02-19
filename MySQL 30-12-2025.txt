@@ -1,0 +1,459 @@
+MySQL 30-12-2025
+
+USE the ADDDATE function in sql 
+using ADDDATE ,you can find the date of 45 days from today like this ;
+
+select ADDDATE (current_date,interval 45 days );
+
+#DATE FORMAT 
+The format string can be of any length and each character in it defines a specific format and must be prefixed by the percentage symbol ,% for example given the date 2023-03-10,you can present this as fri 10th march ,2023 like so:
+
+SELECT DATE-FORMAT('2023-03-10','%a %d %M %Y');
+
+mysql> create table employee(empno int,name varchar(10),dept varchar(10),doj date,salary int);
+ERROR 1046 (3D000): No database selected
+mysql> use anshul;
+Database changed
+mysql> create table employee(empno int,name varchar(10),dept varchar(10),doj date,salary int);
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> insert into employee value(101,'alok','finance','2020-11-23',34500);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into employee value(102,'unnati','hr','2020-01-02',45000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employee value(103,'shreedhi','hr','2024-05-22',55000);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into employee value(104,'satyanam','sales','2025-11-01',23000);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into employee value(105,'shraddha','admin','2021-10-05',63000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employee value(106,'danish','account','2018-08-26',78000);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into employee value(107,'shreya','admin','2025-01-01',48000);
+Query OK, 1 row affected (0.21 sec)
+
+mysql> insert into employee value(108,'kartik','sales','2020-06-17',26000);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into employee value(109,'rohan','account','2020-06-11',86000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from employee;
++-------+----------+---------+------------+--------+
+| empno | name     | dept    | doj        | salary |
++-------+----------+---------+------------+--------+
+|   101 | alok     | finance | 2020-11-23 |  34500 |
+|   102 | unnati   | hr      | 2020-01-02 |  45000 |
+|   103 | shreedhi | hr      | 2024-05-22 |  55000 |
+|   104 | satyanam | sales   | 2025-11-01 |  23000 |
+|   105 | shraddha | admin   | 2021-10-05 |  63000 |
+|   106 | danish   | account | 2018-08-26 |  78000 |
+|   107 | shreya   | admin   | 2025-01-01 |  48000 |
+|   108 | kartik   | sales   | 2020-06-17 |  26000 |
+|   109 | rohan    | account | 2020-06-11 |  86000 |
++-------+----------+---------+------------+--------+
+9 rows in set (0.01 sec)
+
+mysql> select * from employee where doj="2025-11-01";
++-------+----------+-------+------------+--------+
+| empno | name     | dept  | doj        | salary |
++-------+----------+-------+------------+--------+
+|   104 | satyanam | sales | 2025-11-01 |  23000 |
++-------+----------+-------+------------+--------+
+1 row in set (0.02 sec)
+
+mysql> select * from employee where doj between '2020-01-01 and current_date;
+    '> select * from employee where doj between '2020-01-01 and current_date;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '2020-01-01 and current_date' at line 2
+mysql> select * from employee where doj between '2020-01-01 and current_date;
+    '> ^C
+mysql> select * from employee where doj between '2020-01-01 and current_date ;
+    '> ^C
+mysql> select * from employee where doj between '2020-01-01' and current_date ;
++-------+----------+---------+------------+--------+
+| empno | name     | dept    | doj        | salary |
++-------+----------+---------+------------+--------+
+|   101 | alok     | finance | 2020-11-23 |  34500 |
+|   102 | unnati   | hr      | 2020-01-02 |  45000 |
+|   103 | shreedhi | hr      | 2024-05-22 |  55000 |
+|   104 | satyanam | sales   | 2025-11-01 |  23000 |
+|   105 | shraddha | admin   | 2021-10-05 |  63000 |
+|   107 | shreya   | admin   | 2025-01-01 |  48000 |
+|   108 | kartik   | sales   | 2020-06-17 |  26000 |
+|   109 | rohan    | account | 2020-06-11 |  86000 |
++-------+----------+---------+------------+--------+
+8 rows in set (0.00 sec)
+
+mysql> select * from employee where doj > '2020-01-01' ;
++-------+----------+---------+------------+--------+
+| empno | name     | dept    | doj        | salary |
++-------+----------+---------+------------+--------+
+|   101 | alok     | finance | 2020-11-23 |  34500 |
+|   102 | unnati   | hr      | 2020-01-02 |  45000 |
+|   103 | shreedhi | hr      | 2024-05-22 |  55000 |
+|   104 | satyanam | sales   | 2025-11-01 |  23000 |
+|   105 | shraddha | admin   | 2021-10-05 |  63000 |
+|   107 | shreya   | admin   | 2025-01-01 |  48000 |
+|   108 | kartik   | sales   | 2020-06-17 |  26000 |
+|   109 | rohan    | account | 2020-06-11 |  86000 |
++-------+----------+---------+------------+--------+
+8 rows in set (0.00 sec)
+
+mysql> select * from employee where doj > '2022-01-01' ;
++-------+----------+-------+------------+--------+
+| empno | name     | dept  | doj        | salary |
++-------+----------+-------+------------+--------+
+|   103 | shreedhi | hr    | 2024-05-22 |  55000 |
+|   104 | satyanam | sales | 2025-11-01 |  23000 |
+|   107 | shreya   | admin | 2025-01-01 |  48000 |
++-------+----------+-------+------------+--------+
+3 rows in set (0.00 sec)
+
+mysql> select adddate (current_date , interval 45 days);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'days)' at line 1
+mysql> select adddate (current_date , interval 45 day);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1
+mysql> select adddate (current_date, interval 45 day);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1
+mysql> select adddate (current_date, interval 45 day);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1
+mysql> select adddate(current_date,interval 3 month);
++----------------------------------------+
+| adddate(current_date,interval 3 month) |
++----------------------------------------+
+| 2026-03-30                             |
++----------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> select adddate (current_date,interval 3 month);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1
+mysql> select adddate(current_date,interval 45 day);
++---------------------------------------+
+| adddate(current_date,interval 45 day) |
++---------------------------------------+
+| 2026-02-13                            |
++---------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> select adddate(current_date,interval 45 days);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'days)' at line 1
+mysql> select adddate(current_date,interval -45 day);
++----------------------------------------+
+| adddate(current_date,interval -45 day) |
++----------------------------------------+
+| 2025-11-15                             |
++----------------------------------------+
+1 row in set (0.01 sec)
+
+mysql> select adddate(current_date,interval -3 week);
++----------------------------------------+
+| adddate(current_date,interval -3 week) |
++----------------------------------------+
+| 2025-12-09                             |
++----------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> select adddate(current_date,interval 3 week);
++---------------------------------------+
+| adddate(current_date,interval 3 week) |
++---------------------------------------+
+| 2026-01-20                            |
++---------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> select adddate(current_date,interval 3 year);
++---------------------------------------+
+| adddate(current_date,interval 3 year) |
++---------------------------------------+
+| 2028-12-30                            |
++---------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> select * from employee where doj
+    -> between adddate(current_date,interval -4 week) and adddate(current_date,interval -3 week);
+Empty set (0.01 sec)
+
+mysql> insert into employee value(110,'abhay','finance','2025-13-10',34500);
+ERROR 1292 (22007): Incorrect date value: '2025-13-10' for column 'doj' at row 1
+mysql> insert into employee value(110,'abhay','finance','2025-12-10',34500);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> select * from employee where doj
+    -> between adddate(current_date,interval -4 week) and adddate(current_date,interval -3 week);
+Empty set (0.00 sec)
+
+mysql> insert into employee value(110,'aabha','finance','2025-12-09',34500);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from employee where doj
+    -> between adddate(current_date,interval -4 week) and adddate(current_date,interval -3 week);
++-------+-------+---------+------------+--------+
+| empno | name  | dept    | doj        | salary |
++-------+-------+---------+------------+--------+
+|   110 | aabha | finance | 2025-12-09 |  34500 |
++-------+-------+---------+------------+--------+
+1 row in set (0.00 sec)
+
+mysql> select * from employee ;
++-------+----------+---------+------------+--------+
+| empno | name     | dept    | doj        | salary |
++-------+----------+---------+------------+--------+
+|   101 | alok     | finance | 2020-11-23 |  34500 |
+|   102 | unnati   | hr      | 2020-01-02 |  45000 |
+|   103 | shreedhi | hr      | 2024-05-22 |  55000 |
+|   104 | satyanam | sales   | 2025-11-01 |  23000 |
+|   105 | shraddha | admin   | 2021-10-05 |  63000 |
+|   106 | danish   | account | 2018-08-26 |  78000 |
+|   107 | shreya   | admin   | 2025-01-01 |  48000 |
+|   108 | kartik   | sales   | 2020-06-17 |  26000 |
+|   109 | rohan    | account | 2020-06-11 |  86000 |
+|   110 | abhay    | finance | 2025-12-10 |  34500 |
+|   110 | aabha    | finance | 2025-12-09 |  34500 |
++-------+----------+---------+------------+--------+
+11 rows in set (0.00 sec)
+
+mysql> select doj from employee;
++------------+
+| doj        |
++------------+
+| 2020-11-23 |
+| 2020-01-02 |
+| 2024-05-22 |
+| 2025-11-01 |
+| 2021-10-05 |
+| 2018-08-26 |
+| 2025-01-01 |
+| 2020-06-17 |
+| 2020-06-11 |
+| 2025-12-10 |
+| 2025-12-09 |
++------------+
+11 rows in set (0.00 sec)
+
+mysql> select date_formate(doj,'%d/%m/%y') from employee;
+ERROR 1305 (42000): FUNCTION anshul.date_formate does not exist
+mysql> select date_formate(doj,'%a %d/%m %y') from employee;
+ERROR 1305 (42000): FUNCTION anshul.date_formate does not exist
+mysql> select date_format(doj,'%a %d/%m %y') from employee;
++--------------------------------+
+| date_format(doj,'%a %d/%m %y') |
++--------------------------------+
+| Mon 23/11 20                   |
+| Thu 02/01 20                   |
+| Wed 22/05 24                   |
+| Sat 01/11 25                   |
+| Tue 05/10 21                   |
+| Sun 26/08 18                   |
+| Wed 01/01 25                   |
+| Wed 17/06 20                   |
+| Thu 11/06 20                   |
+| Wed 10/12 25                   |
+| Tue 09/12 25                   |
++--------------------------------+
+11 rows in set (0.01 sec)
+
+mysql> select date_format(doj,'%d/%m %y') from employee;
++-----------------------------+
+| date_format(doj,'%d/%m %y') |
++-----------------------------+
+| 23/11 20                    |
+| 02/01 20                    |
+| 22/05 24                    |
+| 01/11 25                    |
+| 05/10 21                    |
+| 26/08 18                    |
+| 01/01 25                    |
+| 17/06 20                    |
+| 11/06 20                    |
+| 10/12 25                    |
+| 09/12 25                    |
++-----------------------------+
+11 rows in set (0.00 sec)
+
+mysql> select date_format(doj,'%d/%m/%y') from employee;
++-----------------------------+
+| date_format(doj,'%d/%m/%y') |
++-----------------------------+
+| 23/11/20                    |
+| 02/01/20                    |
+| 22/05/24                    |
+| 01/11/25                    |
+| 05/10/21                    |
+| 26/08/18                    |
+| 01/01/25                    |
+| 17/06/20                    |
+| 11/06/20                    |
+| 10/12/25                    |
+| 09/12/25                    |
++-----------------------------+
+11 rows in set (0.00 sec)
+
+mysql> select date_format(doj,'%a/%d/%m %y') from employee;
++--------------------------------+
+| date_format(doj,'%a/%d/%m %y') |
++--------------------------------+
+| Mon/23/11 20                   |
+| Thu/02/01 20                   |
+| Wed/22/05 24                   |
+| Sat/01/11 25                   |
+| Tue/05/10 21                   |
+| Sun/26/08 18                   |
+| Wed/01/01 25                   |
+| Wed/17/06 20                   |
+| Thu/11/06 20                   |
+| Wed/10/12 25                   |
+| Tue/09/12 25                   |
++--------------------------------+
+11 rows in set (0.00 sec)
+
+mysql> select date_format(doj,'%A/%D/%M %Y') from employee;
++--------------------------------+
+| date_format(doj,'%A/%D/%M %Y') |
++--------------------------------+
+| A/23rd/November 2020           |
+| A/2nd/January 2020             |
+| A/22nd/May 2024                |
+| A/1st/November 2025            |
+| A/5th/October 2021             |
+| A/26th/August 2018             |
+| A/1st/January 2025             |
+| A/17th/June 2020               |
+| A/11th/June 2020               |
+| A/10th/December 2025           |
+| A/9th/December 2025            |
++--------------------------------+
+11 rows in set (0.00 sec)
+
+mysql> select date_format(doj,'%d-%M,%y') from employee;
++-----------------------------+
+| date_format(doj,'%d-%M,%y') |
++-----------------------------+
+| 23-November,20              |
+| 02-January,20               |
+| 22-May,24                   |
+| 01-November,25              |
+| 05-October,21               |
+| 26-August,18                |
+| 01-January,25               |
+| 17-June,20                  |
+| 11-June,20                  |
+| 10-December,25              |
+| 09-December,25              |
++-----------------------------+
+11 rows in set (0.00 sec)
+
+mysql> select date_format(doj,'%a-%d-%M,%y') from employee;
++--------------------------------+
+| date_format(doj,'%a-%d-%M,%y') |
++--------------------------------+
+| Mon-23-November,20             |
+| Thu-02-January,20              |
+| Wed-22-May,24                  |
+| Sat-01-November,25             |
+| Tue-05-October,21              |
+| Sun-26-August,18               |
+| Wed-01-January,25              |
+| Wed-17-June,20                 |
+| Thu-11-June,20                 |
+| Wed-10-December,25             |
+| Tue-09-December,25             |
++--------------------------------+
+11 rows in set (0.00 sec)
+
+mysql> select date_format(doj,'%A-%d-%M,%y') from employee;
++--------------------------------+
+| date_format(doj,'%A-%d-%M,%y') |
++--------------------------------+
+| A-23-November,20               |
+| A-02-January,20                |
+| A-22-May,24                    |
+| A-01-November,25               |
+| A-05-October,21                |
+| A-26-August,18                 |
+| A-01-January,25                |
+| A-17-June,20                   |
+| A-11-June,20                   |
+| A-10-December,25               |
+| A-09-December,25               |
++--------------------------------+
+11 rows in set (0.00 sec)
+
+mysql> select date_format(doj,'%a,%dth-%M/%Y') from employee;
++----------------------------------+
+| date_format(doj,'%a,%dth-%M/%Y') |
++----------------------------------+
+| Mon,23th-November/2020           |
+| Thu,02th-January/2020            |
+| Wed,22th-May/2024                |
+| Sat,01th-November/2025           |
+| Tue,05th-October/2021            |
+| Sun,26th-August/2018             |
+| Wed,01th-January/2025            |
+| Wed,17th-June/2020               |
+| Thu,11th-June/2020               |
+| Wed,10th-December/2025           |
+| Tue,09th-December/2025           |
++----------------------------------+
+11 rows in set (0.00 sec)
+
+mysql> select date_format(doj,'%w,%dth-%M/%Y') from employee;
++----------------------------------+
+| date_format(doj,'%w,%dth-%M/%Y') |
++----------------------------------+
+| 1,23th-November/2020             |
+| 4,02th-January/2020              |
+| 3,22th-May/2024                  |
+| 6,01th-November/2025             |
+| 2,05th-October/2021              |
+| 0,26th-August/2018               |
+| 3,01th-January/2025              |
+| 3,17th-June/2020                 |
+| 4,11th-June/2020                 |
+| 3,10th-December/2025             |
+| 2,09th-December/2025             |
++----------------------------------+
+11 rows in set (0.00 sec)
+
+mysql> select date_format(doj,'%W,%dth-%M/%Y') from employee;
++----------------------------------+
+| date_format(doj,'%W,%dth-%M/%Y') |
++----------------------------------+
+| Monday,23th-November/2020        |
+| Thursday,02th-January/2020       |
+| Wednesday,22th-May/2024          |
+| Saturday,01th-November/2025      |
+| Tuesday,05th-October/2021        |
+| Sunday,26th-August/2018          |
+| Wednesday,01th-January/2025      |
+| Wednesday,17th-June/2020         |
+| Thursday,11th-June/2020          |
+| Wednesday,10th-December/2025     |
+| Tuesday,09th-December/2025       |
++----------------------------------+
+11 rows in set (0.00 sec)
+
+mysql> select date_format(doj,'%W,%dth-%m/%Y') from employee;
++----------------------------------+
+| date_format(doj,'%W,%dth-%m/%Y') |
++----------------------------------+
+| Monday,23th-11/2020              |
+| Thursday,02th-01/2020            |
+| Wednesday,22th-05/2024           |
+| Saturday,01th-11/2025            |
+| Tuesday,05th-10/2021             |
+| Sunday,26th-08/2018              |
+| Wednesday,01th-01/2025           |
+| Wednesday,17th-06/2020           |
+| Thursday,11th-06/2020            |
+| Wednesday,10th-12/2025           |
+| Tuesday,09th-12/2025             |
++----------------------------------+
+11 rows in set (0.00 sec)
+
+mysql>

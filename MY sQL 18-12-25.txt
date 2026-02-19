@@ -1,0 +1,480 @@
+MY sQL 18-12-25
+
+And & or operator:-and operator work when both condition are ture where as or operator work when both or any one condition are ture.
+ syntax and example:-select * from emp where dept="finance" and city="indore";
+                     select * from emp where dept="finance" or city="indore";
+
+Between operator:-between operator is used to find record from one limit to another lmit this operator work with numeric or data type of data (only use numerical value)
+
+sytax:-sql statement where column name between lowerlimit and upperlimit:
+example:-select * from emp where salary between 20000 and 50000;
+
+In and notin :- in operator work when given data are included where as not operator work when given data not included.
+example:-select * from emp where city in('bhopal','indore','rewa');
+
+         select * from emp where city not in('bhopal','indore','rewa');
+
+distinct:-this keyword is used to find a single value ,if any fiels has multiple repeated values this keyword fetch only single values.
+example;-select distinct city from emp;
+
+ limit:-this MySQL keyword is used to find record according to given values.by default limit one parameter.
+if we provide two parameter ,this first parameter refer index number of record and second refer no of records.
+
+syntax :- select * from tablename limit firstvlu,secondval;
+
+exp:-select * from emp limit 3,4:
+
+
+mysql> use Anshul;
+Database changed
+mysql> select database ();
++-------------+
+| database () |
++-------------+
+| anshul      |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> show tables;
++------------------+
+| Tables_in_anshul |
++------------------+
+| emp              |
+| student          |
++------------------+
+2 rows in set (0.02 sec)
+
+mysql> select * from emp;
++-------+--------+---------+----------+--------+
+| empno | name   | dept    | city     | salary |
++-------+--------+---------+----------+--------+
+|   101 | rachit | admin   | bhopal   |  26500 |
+|   102 | ramesh | hr      | indore   |  78500 |
+|   103 | manju  | finance | indore   |  13500 |
+|   104 | rahul  | finance | indore   |  89500 |
+|   105 | ankit  | hr      | jabalpur |  55500 |
+|   106 | anurag | admin   | bhopal   |  65500 |
+|   107 | pankaj | finance | satna    |  95500 |
+|   108 | mayank | hr      | jabalpur |  90500 |
+|   109 | tohid  | sales   | jabalpur |  90000 |
++-------+--------+---------+----------+--------+
+9 rows in set (0.02 sec)
+
+mysql> select name from emp where dept="finance" and city="indore"
+    -> ;
++-------+
+| name  |
++-------+
+| manju |
+| rahul |
++-------+
+2 rows in set (0.01 sec)
+
+mysql> select * from emp where dept="finance" and city="indore";
++-------+-------+---------+--------+--------+
+| empno | name  | dept    | city   | salary |
++-------+-------+---------+--------+--------+
+|   103 | manju | finance | indore |  13500 |
+|   104 | rahul | finance | indore |  89500 |
++-------+-------+---------+--------+--------+
+2 rows in set (0.00 sec)
+
+mysql> select * from emp where dept="finance" or city="indore";
++-------+--------+---------+--------+--------+
+| empno | name   | dept    | city   | salary |
++-------+--------+---------+--------+--------+
+|   102 | ramesh | hr      | indore |  78500 |
+|   103 | manju  | finance | indore |  13500 |
+|   104 | rahul  | finance | indore |  89500 |
+|   107 | pankaj | finance | satna  |  95500 |
++-------+--------+---------+--------+--------+
+4 rows in set (0.00 sec)
+
+mysql> select * from emp where dept="admin" and city="jablpure";
+Empty set (0.00 sec)
+
+mysql> select * from emp where dept="admin" or city="jablpure";
++-------+--------+-------+--------+--------+
+| empno | name   | dept  | city   | salary |
++-------+--------+-------+--------+--------+
+|   101 | rachit | admin | bhopal |  26500 |
+|   106 | anurag | admin | bhopal |  65500 |
++-------+--------+-------+--------+--------+
+2 rows in set (0.00 sec)
+
+mysql> select * from emp where salary between 20000 And 50000;
++-------+--------+-------+--------+--------+
+| empno | name   | dept  | city   | salary |
++-------+--------+-------+--------+--------+
+|   101 | rachit | admin | bhopal |  26500 |
++-------+--------+-------+--------+--------+
+1 row in set (0.01 sec)
+
+mysql> select * from emp where salary between 50000 And 20000;
+Empty set (0.00 sec)
+
+mysql> select * from emp where salary between 20000 And 50000;
++-------+--------+-------+--------+--------+
+| empno | name   | dept  | city   | salary |
++-------+--------+-------+--------+--------+
+|   101 | rachit | admin | bhopal |  26500 |
++-------+--------+-------+--------+--------+
+1 row in set (0.00 sec)
+
+mysql> select * from emp where salary between 20000 And 40000;
++-------+--------+-------+--------+--------+
+| empno | name   | dept  | city   | salary |
++-------+--------+-------+--------+--------+
+|   101 | rachit | admin | bhopal |  26500 |
++-------+--------+-------+--------+--------+
+1 row in set (0.00 sec)
+
+mysql> select * from emp where salary between 20000 And 80000;
++-------+--------+-------+----------+--------+
+| empno | name   | dept  | city     | salary |
++-------+--------+-------+----------+--------+
+|   101 | rachit | admin | bhopal   |  26500 |
+|   102 | ramesh | hr    | indore   |  78500 |
+|   105 | ankit  | hr    | jabalpur |  55500 |
+|   106 | anurag | admin | bhopal   |  65500 |
++-------+--------+-------+----------+--------+
+4 rows in set (0.00 sec)
+
+mysql> select * from emp where salary between 20000 And 90000;
++-------+--------+---------+----------+--------+
+| empno | name   | dept    | city     | salary |
++-------+--------+---------+----------+--------+
+|   101 | rachit | admin   | bhopal   |  26500 |
+|   102 | ramesh | hr      | indore   |  78500 |
+|   104 | rahul  | finance | indore   |  89500 |
+|   105 | ankit  | hr      | jabalpur |  55500 |
+|   106 | anurag | admin   | bhopal   |  65500 |
+|   109 | tohid  | sales   | jabalpur |  90000 |
++-------+--------+---------+----------+--------+
+6 rows in set (0.00 sec)
+
+mysql> select * from emp where salary between 20000 And 95500;
++-------+--------+---------+----------+--------+
+| empno | name   | dept    | city     | salary |
++-------+--------+---------+----------+--------+
+|   101 | rachit | admin   | bhopal   |  26500 |
+|   102 | ramesh | hr      | indore   |  78500 |
+|   104 | rahul  | finance | indore   |  89500 |
+|   105 | ankit  | hr      | jabalpur |  55500 |
+|   106 | anurag | admin   | bhopal   |  65500 |
+|   107 | pankaj | finance | satna    |  95500 |
+|   108 | mayank | hr      | jabalpur |  90500 |
+|   109 | tohid  | sales   | jabalpur |  90000 |
++-------+--------+---------+----------+--------+
+8 rows in set (0.00 sec)
+
+mysql> select * from emp where salary between 20000 And 1000000;
++-------+--------+---------+----------+--------+
+| empno | name   | dept    | city     | salary |
++-------+--------+---------+----------+--------+
+|   101 | rachit | admin   | bhopal   |  26500 |
+|   102 | ramesh | hr      | indore   |  78500 |
+|   104 | rahul  | finance | indore   |  89500 |
+|   105 | ankit  | hr      | jabalpur |  55500 |
+|   106 | anurag | admin   | bhopal   |  65500 |
+|   107 | pankaj | finance | satna    |  95500 |
+|   108 | mayank | hr      | jabalpur |  90500 |
+|   109 | tohid  | sales   | jabalpur |  90000 |
++-------+--------+---------+----------+--------+
+8 rows in set (0.00 sec)
+
+mysql> select * from emp where salary between 0 And 1000000;
++-------+--------+---------+----------+--------+
+| empno | name   | dept    | city     | salary |
++-------+--------+---------+----------+--------+
+|   101 | rachit | admin   | bhopal   |  26500 |
+|   102 | ramesh | hr      | indore   |  78500 |
+|   103 | manju  | finance | indore   |  13500 |
+|   104 | rahul  | finance | indore   |  89500 |
+|   105 | ankit  | hr      | jabalpur |  55500 |
+|   106 | anurag | admin   | bhopal   |  65500 |
+|   107 | pankaj | finance | satna    |  95500 |
+|   108 | mayank | hr      | jabalpur |  90500 |
+|   109 | tohid  | sales   | jabalpur |  90000 |
++-------+--------+---------+----------+--------+
+9 rows in set (0.00 sec)
+
+mysql> select * from emp where empno between 103 And 107;
++-------+--------+---------+----------+--------+
+| empno | name   | dept    | city     | salary |
++-------+--------+---------+----------+--------+
+|   103 | manju  | finance | indore   |  13500 |
+|   104 | rahul  | finance | indore   |  89500 |
+|   105 | ankit  | hr      | jabalpur |  55500 |
+|   106 | anurag | admin   | bhopal   |  65500 |
+|   107 | pankaj | finance | satna    |  95500 |
++-------+--------+---------+----------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select * from emp where city in('bhopal','indore','rewa')
+    -> ;
++-------+--------+---------+--------+--------+
+| empno | name   | dept    | city   | salary |
++-------+--------+---------+--------+--------+
+|   101 | rachit | admin   | bhopal |  26500 |
+|   102 | ramesh | hr      | indore |  78500 |
+|   103 | manju  | finance | indore |  13500 |
+|   104 | rahul  | finance | indore |  89500 |
+|   106 | anurag | admin   | bhopal |  65500 |
++-------+--------+---------+--------+--------+
+5 rows in set (0.01 sec)
+
+mysql> select * from emp where city in('bhopal','indore','rewa');
++-------+--------+---------+--------+--------+
+| empno | name   | dept    | city   | salary |
++-------+--------+---------+--------+--------+
+|   101 | rachit | admin   | bhopal |  26500 |
+|   102 | ramesh | hr      | indore |  78500 |
+|   103 | manju  | finance | indore |  13500 |
+|   104 | rahul  | finance | indore |  89500 |
+|   106 | anurag | admin   | bhopal |  65500 |
++-------+--------+---------+--------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select * from emp where city notin('bhopal','indore','rewa');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'notin('bhopal','indore','rewa')' at line 1
+mysql> select * from emp where city notin('bhopal','indore','rewa');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'notin('bhopal','indore','rewa')' at line 1
+mysql> select * from emp where city not in('bhopal','indore','rewa');
++-------+--------+---------+----------+--------+
+| empno | name   | dept    | city     | salary |
++-------+--------+---------+----------+--------+
+|   105 | ankit  | hr      | jabalpur |  55500 |
+|   107 | pankaj | finance | satna    |  95500 |
+|   108 | mayank | hr      | jabalpur |  90500 |
+|   109 | tohid  | sales   | jabalpur |  90000 |
++-------+--------+---------+----------+--------+
+4 rows in set (0.00 sec)
+
+mysql> select * from emp;
++-------+--------+---------+----------+--------+
+| empno | name   | dept    | city     | salary |
++-------+--------+---------+----------+--------+
+|   101 | rachit | admin   | bhopal   |  26500 |
+|   102 | ramesh | hr      | indore   |  78500 |
+|   103 | manju  | finance | indore   |  13500 |
+|   104 | rahul  | finance | indore   |  89500 |
+|   105 | ankit  | hr      | jabalpur |  55500 |
+|   106 | anurag | admin   | bhopal   |  65500 |
+|   107 | pankaj | finance | satna    |  95500 |
+|   108 | mayank | hr      | jabalpur |  90500 |
+|   109 | tohid  | sales   | jabalpur |  90000 |
++-------+--------+---------+----------+--------+
+9 rows in set (0.00 sec)
+
+mysql> select city from emp;
++----------+
+| city     |
++----------+
+| bhopal   |
+| indore   |
+| indore   |
+| indore   |
+| jabalpur |
+| bhopal   |
+| satna    |
+| jabalpur |
+| jabalpur |
++----------+
+9 rows in set (0.00 sec)
+
+mysql> select distinct city from emp;
++----------+
+| city     |
++----------+
+| bhopal   |
+| indore   |
+| jabalpur |
+| satna    |
++----------+
+4 rows in set (0.00 sec)
+
+mysql> select distinct name from emp;
++--------+
+| name   |
++--------+
+| rachit |
+| ramesh |
+| manju  |
+| rahul  |
+| ankit  |
+| anurag |
+| pankaj |
+| mayank |
+| tohid  |
++--------+
+9 rows in set (0.00 sec)
+
+mysql> select distinct salary from emp;
++--------+
+| salary |
++--------+
+|  26500 |
+|  78500 |
+|  13500 |
+|  89500 |
+|  55500 |
+|  65500 |
+|  95500 |
+|  90500 |
+|  90000 |
++--------+
+9 rows in set (0.00 sec)
+
+mysql> select distinct dept from emp;
++---------+
+| dept    |
++---------+
+| admin   |
+| hr      |
+| finance |
+| sales   |
++---------+
+4 rows in set (0.00 sec)
+
+mysql> select * from emp limit 3,4;
++-------+--------+---------+----------+--------+
+| empno | name   | dept    | city     | salary |
++-------+--------+---------+----------+--------+
+|   104 | rahul  | finance | indore   |  89500 |
+|   105 | ankit  | hr      | jabalpur |  55500 |
+|   106 | anurag | admin   | bhopal   |  65500 |
+|   107 | pankaj | finance | satna    |  95500 |
++-------+--------+---------+----------+--------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql> ^C
+mysql> select * from emp limit 3;
++-------+--------+---------+--------+--------+
+| empno | name   | dept    | city   | salary |
++-------+--------+---------+--------+--------+
+|   101 | rachit | admin   | bhopal |  26500 |
+|   102 | ramesh | hr      | indore |  78500 |
+|   103 | manju  | finance | indore |  13500 |
++-------+--------+---------+--------+--------+
+3 rows in set (0.00 sec)
+
+mysql> select * from emp limit 5;
++-------+--------+---------+----------+--------+
+| empno | name   | dept    | city     | salary |
++-------+--------+---------+----------+--------+
+|   101 | rachit | admin   | bhopal   |  26500 |
+|   102 | ramesh | hr      | indore   |  78500 |
+|   103 | manju  | finance | indore   |  13500 |
+|   104 | rahul  | finance | indore   |  89500 |
+|   105 | ankit  | hr      | jabalpur |  55500 |
++-------+--------+---------+----------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select * from emp limit;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> select * from emp limit 2,3;
++-------+-------+---------+----------+--------+
+| empno | name  | dept    | city     | salary |
++-------+-------+---------+----------+--------+
+|   103 | manju | finance | indore   |  13500 |
+|   104 | rahul | finance | indore   |  89500 |
+|   105 | ankit | hr      | jabalpur |  55500 |
++-------+-------+---------+----------+--------+
+3 rows in set (0.00 sec)
+
+mysql> select * from emp limit 4,2;
++-------+--------+-------+----------+--------+
+| empno | name   | dept  | city     | salary |
++-------+--------+-------+----------+--------+
+|   105 | ankit  | hr    | jabalpur |  55500 |
+|   106 | anurag | admin | bhopal   |  65500 |
++-------+--------+-------+----------+--------+
+2 rows in set (0.00 sec)
+
+mysql> select * from emp limit 4,4;
++-------+--------+---------+----------+--------+
+| empno | name   | dept    | city     | salary |
++-------+--------+---------+----------+--------+
+|   105 | ankit  | hr      | jabalpur |  55500 |
+|   106 | anurag | admin   | bhopal   |  65500 |
+|   107 | pankaj | finance | satna    |  95500 |
+|   108 | mayank | hr      | jabalpur |  90500 |
++-------+--------+---------+----------+--------+
+4 rows in set (0.00 sec)
+
+mysql> select * from emp limit 1,2;
++-------+--------+---------+--------+--------+
+| empno | name   | dept    | city   | salary |
++-------+--------+---------+--------+--------+
+|   102 | ramesh | hr      | indore |  78500 |
+|   103 | manju  | finance | indore |  13500 |
++-------+--------+---------+--------+--------+
+2 rows in set (0.00 sec)
+
+mysql> select * from emp limit 1,1;
++-------+--------+------+--------+--------+
+| empno | name   | dept | city   | salary |
++-------+--------+------+--------+--------+
+|   102 | ramesh | hr   | indore |  78500 |
++-------+--------+------+--------+--------+
+1 row in set (0.00 sec)
+
+mysql> select * from emp limit 3,3;
++-------+--------+---------+----------+--------+
+| empno | name   | dept    | city     | salary |
++-------+--------+---------+----------+--------+
+|   104 | rahul  | finance | indore   |  89500 |
+|   105 | ankit  | hr      | jabalpur |  55500 |
+|   106 | anurag | admin   | bhopal   |  65500 |
++-------+--------+---------+----------+--------+
+3 rows in set (0.00 sec)
+
+mysql> select * from emp limit 0,0;
+Empty set (0.01 sec)
+
+mysql> select * from emp limit 4,3;
++-------+--------+---------+----------+--------+
+| empno | name   | dept    | city     | salary |
++-------+--------+---------+----------+--------+
+|   105 | ankit  | hr      | jabalpur |  55500 |
+|   106 | anurag | admin   | bhopal   |  65500 |
+|   107 | pankaj | finance | satna    |  95500 |
++-------+--------+---------+----------+--------+
+3 rows in set (0.00 sec)
+
+mysql> select * from emp limit 4,10;
++-------+--------+---------+----------+--------+
+| empno | name   | dept    | city     | salary |
++-------+--------+---------+----------+--------+
+|   105 | ankit  | hr      | jabalpur |  55500 |
+|   106 | anurag | admin   | bhopal   |  65500 |
+|   107 | pankaj | finance | satna    |  95500 |
+|   108 | mayank | hr      | jabalpur |  90500 |
+|   109 | tohid  | sales   | jabalpur |  90000 |
++-------+--------+---------+----------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select * from emp limit 1,1;
++-------+--------+------+--------+--------+
+| empno | name   | dept | city   | salary |
++-------+--------+------+--------+--------+
+|   102 | ramesh | hr   | indore |  78500 |
++-------+--------+------+--------+--------+
+1 row in set (0.00 sec)
+
+mysql> select * from emp where empno between 104 and 107;
++-------+--------+---------+----------+--------+
+| empno | name   | dept    | city     | salary |
++-------+--------+---------+----------+--------+
+|   104 | rahul  | finance | indore   |  89500 |
+|   105 | ankit  | hr      | jabalpur |  55500 |
+|   106 | anurag | admin   | bhopal   |  65500 |
+|   107 | pankaj | finance | satna    |  95500 |
++-------+--------+---------+----------+--------+
+4 rows in set (0.00 sec)
+
+mysql>

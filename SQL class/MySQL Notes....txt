@@ -1,0 +1,108 @@
+MySQL Notes...
+ 
+1.Clear screen ;- To clear the my sql screen we can use following command :-
+mysql> system cls----->
+2.Create database:-To create database and MySQL we can use following command :-
+syntax:- create database databasenaam(always database name is unice)
+eg-create database sql4pm
+3.show databases:- to show the list of the databases we can use following command;-
+syntax:- shoe databases; ---->
+4.select current databse :- to select particular data base we can use following commant
+syntax:- use databsename;--->
+eg-usesql4pm;---->
+5.check current database ;- to check the current databse we can use following commands;-
+syntax;- select database();--->
+6.drop database;- to drop particular database we can use following command
+syntax;-drop database databasename;--->
+eg-drop database sql4pm;--->
+7. creat table;- to create table in MySQL we can use "create table tablename"
+syntax:-create table tablename(columnname type(size),columnname type(size),....);----->
+eg-create table student(rollno int(10) ,name varchar(10),class varchar(10), fees int);--->
+8.Show table- to show the list of the  table in particular table we can use following commands
+syntax;- show tables--->
+9.table description - to show the table definition or field ,type and size of the we can udde following commands 
+syntex-
+describe tablename or desc tablename---->
+eg- desc student;---->
+
+10.insert record;- to insert inside table we can use following command
+sytex;- insert into tablename (rollno,name,class,fees) values (111,'suyash'.....)
+
+11.show recorts table syntex;-select * from table name ;
+12.insert multiple record;-to insert multiple table record 
+syntax;-insert into tablename(columnname,columname...) value(vau1,valu2...),(value1,value2...),(....)
+eg- insert into student(rollno,name,class,fees)
+
+select particular column;-to select particular column from the table we can use 
+syntax;-select columname,colunmname,....from tablename
+;
+eg-select rollno,name from student;
+
+###where clause;-using where clause we can find data according to condition ,using this keyword we can define any type of condition 
+syntax;-SQL statement where condition;
+
+ex-select * from student where rollno=114;
+example2-select name from student where class='b.tech';
+ex3.=select name from student where fees=25000;
+ex4.=select name,class from student where class='b.tech';
+1.update statement ;-update statement is use to modify a data  of the table using this statement we can ubdate any information
+syntax;-update tablename set columname =value,columname=value.... where condition;
+ex=update student set name="Ramesh" where rollno=114;
+
+ex2=update student set fees=fees+500 ;
+
+delete statment= delete statement is used to delete record from table
+syntax;- delete from tablename where condition;
+ex=delete from student where rollno=117;
+
+#and& or operator;-and operator work whene both condition is ture where as or operator work when both or any one contdition is true 
+
+.between operator
+
+in & not in operator
+;
+- in opetaor work when include data are available where is not work whene includes
+
+ex-select * from student where class not in ('msc','mtech');
+
+distinct;- this keywords is used to find unique data from table 
+ 
+like operator;-it is a pattern matching opretor this operator find to record according to pattern this operator has two parameter frist _(underscoreans second is %(percentage).
+underscore(_)is used to drop one character at time where as % is used to drop multiple character at the time 
+ex-select * from student where name like 's%';(multiplerecord first latter)
+ex2-select * from student where name like '_a%'(second latter);
+
+order by;-order by clause is used to find record assending order or desending order . to display record in desending order we can use des keyword for ascending order we can use asc keyword
+ex-1.select * from student order by name ;
+2. select * from student order by name desc ;
+3. select * from student order by name asc ;
+
+SQl data data types.
+MySQL comes with the following data type for storing a dat /time calue in the database ;
+DATA-formate YYYY-MM-DD
+DATATIME-formate YYYY-MM-DD HH:MI:SS
+TIMESTAMP-formate YYYY-MM-DD HH:MI:SS
+YEAR-formate YYYY or YY
+
+MYSQL function,,,
+1.CHAR
+ex=select concat("Mr.",name) from student;2.select concat(name,class) from student;3.select lower(name) from student;4.select upper(name) from student;5. select ucase(name) from student;6.select substr("vanshika pandey",3,4);7.select substr(name,2,4) from student;8.insert into student values(120,  '  saloni','msc',67000);
+9.select trim(name) from student;
+10.select length(name) from student;
+11.select length(trim(name)) from student;
+
+numeric function ;
+1.MOD()-SELECT MOD(5,2);
+2.POWER()/POW()-SELECT power(3,3);SELECT pow(9,3);
+3.ROUND()- select round (346.5356);,select round (346.5356,2);
+4.SIGN()-select sign(456);,select sign(-456);
+5.SQRT()-select sqrt(81);
+6.TRUNCATE()- select truncate(345.7899,0);,select truncate(345.7899,1);
+
+SQL Aggregate function
+1.MIN()-select min(fees) from student;
+2.MAX()-select max(fees) from student;
+3.COUNT()
+4.
+
+

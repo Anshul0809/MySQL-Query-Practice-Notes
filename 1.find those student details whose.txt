@@ -1,0 +1,7 @@
+1.find those student details whose name third character is 'h';
+2.find name and city of those student whose third last character is 'a';
+3.find all records of student whose name include anywhere 'an'
+
+1.select * from student where name like '__h%';
+2.select name And city from student where name like '%h__';
+3.select * from student where name like '%an%';

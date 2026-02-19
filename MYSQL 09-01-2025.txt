@@ -1,0 +1,187 @@
+MYSQL 09-01-2025
+Window function
+
+ create table employee(name varchar(10),age int,department varchar(15),salary int);
+ERROR 1050 (42S01): Table 'employee' already exists
+mysql> create table employeee(name varchar(10),age int,department varchar(15),salary int);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> insert into employeee value('Ramesh',20,'Finance',50000),
+    -> ('Suresh',22,'Finance',50000),
+    -> ('Ram',28,'Finance',20000),
+    -> ('Deep',25,'Sales',30000),
+    -> ('Pradeep',22,'Sales',20000);
+Query OK, 5 rows affected (0.02 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from employeee;
++---------+------+------------+--------+
+| name    | age  | department | salary |
++---------+------+------------+--------+
+| Ramesh  |   20 | Finance    |  50000 |
+| Suresh  |   22 | Finance    |  50000 |
+| Ram     |   28 | Finance    |  20000 |
+| Deep    |   25 | Sales      |  30000 |
+| Pradeep |   22 | Sales      |  20000 |
++---------+------+------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select department ,sum(salary) from employeee group by department;
++------------+-------------+
+| department | sum(salary) |
++------------+-------------+
+| Finance    |      120000 |
+| Sales      |       50000 |
++------------+-------------+
+2 rows in set (0.01 sec)
+
+mysql> select name,department ,sum(salary) from employeee group by department,name;
++---------+------------+-------------+
+| name    | department | sum(salary) |
++---------+------------+-------------+
+| Ramesh  | Finance    |       50000 |
+| Suresh  | Finance    |       50000 |
+| Ram     | Finance    |       20000 |
+| Deep    | Sales      |       30000 |
+| Pradeep | Sales      |       20000 |
++---------+------------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> window function name bhi chahiye age bhi chaiye aur department bhi chahiye aur sum salary^C
+mysql> ^C
+mysql> ^C
+mysql> select name,age,department,
+    -> sum(salary) over (partition by department);
+ERROR 1054 (42S22): Unknown column 'name' in 'field list'
+mysql> select name,age,department,
+    -> sum(salary) over (partition by department) from employeee;
++---------+------+------------+--------------------------------------------+
+| name    | age  | department | sum(salary) over (partition by department) |
++---------+------+------------+--------------------------------------------+
+| Ramesh  |   20 | Finance    |                                     120000 |
+| Suresh  |   22 | Finance    |                                     120000 |
+| Ram     |   28 | Finance    |                                     120000 |
+| Deep    |   25 | Sales      |                                      50000 |
+| Pradeep |   22 | Sales      |                                      50000 |
++---------+------+------------+--------------------------------------------+
+5 rows in set (0.01 sec)
+
+mysql> select name,age,department,
+    -> avg(salary) over (partition by department) from employeee;
++---------+------+------------+--------------------------------------------+
+| name    | age  | department | avg(salary) over (partition by department) |
++---------+------+------------+--------------------------------------------+
+| Ramesh  |   20 | Finance    |                                 40000.0000 |
+| Suresh  |   22 | Finance    |                                 40000.0000 |
+| Ram     |   28 | Finance    |                                 40000.0000 |
+| Deep    |   25 | Sales      |                                 25000.0000 |
+| Pradeep |   22 | Sales      |                                 25000.0000 |
++---------+------+------------+--------------------------------------------+
+5 rows in set (0.00 sec)
+
+mysql> select name,age,department,
+    -> avg(salary) over (partition by department) As "Avrage salary" from employeee;
++---------+------+------------+---------------+
+| name    | age  | department | Avrage salary |
++---------+------+------------+---------------+
+| Ramesh  |   20 | Finance    |    40000.0000 |
+| Suresh  |   22 | Finance    |    40000.0000 |
+| Ram     |   28 | Finance    |    40000.0000 |
+| Deep    |   25 | Sales      |    25000.0000 |
+| Pradeep |   22 | Sales      |    25000.0000 |
++---------+------+------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> select name,age,department,
+    -> max(salary) over (partition by department) from employeee;
++---------+------+------------+--------------------------------------------+
+| name    | age  | department | max(salary) over (partition by department) |
++---------+------+------------+--------------------------------------------+
+| Ramesh  |   20 | Finance    |                                      50000 |
+| Suresh  |   22 | Finance    |                                      50000 |
+| Ram     |   28 | Finance    |                                      50000 |
+| Deep    |   25 | Sales      |                                      30000 |
+| Pradeep |   22 | Sales      |                                      30000 |
++---------+------+------------+--------------------------------------------+
+5 rows in set (0.01 sec)
+
+mysql> select name,age,department,
+    -> min(salary) over (partition by department) from employeee;
++---------+------+------------+--------------------------------------------+
+| name    | age  | department | min(salary) over (partition by department) |
++---------+------+------------+--------------------------------------------+
+| Ramesh  |   20 | Finance    |                                      20000 |
+| Suresh  |   22 | Finance    |                                      20000 |
+| Ram     |   28 | Finance    |                                      20000 |
+| Deep    |   25 | Sales      |                                      20000 |
+| Pradeep |   22 | Sales      |                                      20000 |
++---------+------+------------+--------------------------------------------+
+5 rows in set (0.01 sec)
+
+mysql> select name,age,department,
+    -> count(salary) over (partition by department) from employeee;
++---------+------+------------+----------------------------------------------+
+| name    | age  | department | count(salary) over (partition by department) |
++---------+------+------------+----------------------------------------------+
+| Ramesh  |   20 | Finance    |                                            3 |
+| Suresh  |   22 | Finance    |                                            3 |
+| Ram     |   28 | Finance    |                                            3 |
+| Deep    |   25 | Sales      |                                            2 |
+| Pradeep |   22 | Sales      |                                            2 |
++---------+------+------------+----------------------------------------------+
+5 rows in set (0.01 sec)
+
+mysql> jo chij group by nahi kar sakta wahi chij window function kar sakta hai ^C
+mysql> ^C
+mysql> ^C
+mysql> Ranking Window function^C
+mysql> ^C
+mysql> ^C
+mysql> select name ,age ,department,salary,
+    -> rank() over(partition by department order by salary desc) "my rank"
+    -> from employeee;
++---------+------+------------+--------+---------+
+| name    | age  | department | salary | my rank |
++---------+------+------------+--------+---------+
+| Ramesh  |   20 | Finance    |  50000 |       1 |
+| Suresh  |   22 | Finance    |  50000 |       1 |
+| Ram     |   28 | Finance    |  20000 |       3 |
+| Deep    |   25 | Sales      |  30000 |       1 |
+| Pradeep |   22 | Sales      |  20000 |       2 |
++---------+------+------------+--------+---------+
+5 rows in set (0.01 sec)
+
+mysql> select name ,age ,department,salary,
+    -> dense_rank() over(partition by department order by salary desc) "my rank"
+    -> from employeee;
++---------+------+------------+--------+---------+
+| name    | age  | department | salary | my rank |
++---------+------+------------+--------+---------+
+| Ramesh  |   20 | Finance    |  50000 |       1 |
+| Suresh  |   22 | Finance    |  50000 |       1 |
+| Ram     |   28 | Finance    |  20000 |       2 |
+| Deep    |   25 | Sales      |  30000 |       1 |
+| Pradeep |   22 | Sales      |  20000 |       2 |
++---------+------+------------+--------+---------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql> ROW NUMBER^C
+mysql>
+mysql> select name ,age ,department,salary,
+    -> ROW_NUMBER() OVER(partition by department order by salary desc) as emp_row_no
+    -> from employeee;
++---------+------+------------+--------+------------+
+| name    | age  | department | salary | emp_row_no |
++---------+------+------------+--------+------------+
+| Ramesh  |   20 | Finance    |  50000 |          1 |
+| Suresh  |   22 | Finance    |  50000 |          2 |
+| Ram     |   28 | Finance    |  20000 |          3 |
+| Deep    |   25 | Sales      |  30000 |          1 |
+| Pradeep |   22 | Sales      |  20000 |          2 |
++---------+------+------------+--------+------------+
+5 rows in set (0.00 sec)
+
+mysql>

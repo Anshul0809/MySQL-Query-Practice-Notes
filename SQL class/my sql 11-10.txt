@@ -1,0 +1,434 @@
+my sql 11-10
+
+mysql> select sysdata();
+ERROR 1046 (3D000): No database selected
+mysql> select sysdate();
++---------------------+
+| sysdate()           |
++---------------------+
+| 2025-10-11 16:43:01 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> select month(currdate);
+ERROR 1054 (42S22): Unknown column 'currdate' in 'field list'
+mysql> select month(currdate());
+ERROR 1046 (3D000): No database selected
+mysql> select month(current_date);
++---------------------+
+| month(current_date) |
++---------------------+
+|                  10 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> select year(current_date);
++--------------------+
+| year(current_date) |
++--------------------+
+|               2025 |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql> select day(current_date);
++-------------------+
+| day(current_date) |
++-------------------+
+|                11 |
++-------------------+
+1 row in set (0.00 sec)
+
+mysql> select week(current_date);
++--------------------+
+| week(current_date) |
++--------------------+
+|                 40 |
++--------------------+
+1 row in set (0.01 sec)
+
+mysql> select now();
++---------------------+
+| now()               |
++---------------------+
+| 2025-10-11 16:45:27 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> select sysdate();
++---------------------+
+| sysdate()           |
++---------------------+
+| 2025-10-11 16:45:45 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> select dayname(current_date);
++-----------------------+
+| dayname(current_date) |
++-----------------------+
+| Saturday              |
++-----------------------+
+1 row in set (0.01 sec)
+
+mysql> select dayofweek(current_date);
++-------------------------+
+| dayofweek(current_date) |
++-------------------------+
+|                       7 |
++-------------------------+
+1 row in set (0.00 sec)
+
+mysql> select dayofyear(current_date);
++-------------------------+
+| dayofyear(current_date) |
++-------------------------+
+|                     284 |
++-------------------------+
+1 row in set (0.01 sec)
+
+mysql> select * from emp2;
+ERROR 1046 (3D000): No database selected
+mysql> select * from enp2;
+ERROR 1046 (3D000): No database selected
+mysql> select * from emp2;
+ERROR 1046 (3D000): No database selected
+mysql> use sql4pm;
+Database changed
+mysql> select * from emp2;
++-------+--------+---------+------------+--------+
+| empno | name   | dept    | doj        | salary |
++-------+--------+---------+------------+--------+
+|   101 | ramit  | admin   | 2025-10-10 |  34500 |
+|   102 | sanju  | hr      | 2018-11-25 |  64500 |
+|   103 | manju  | finance | 2024-02-12 |  75600 |
+|   104 | rohan  | admin   | 2024-02-01 |  76600 |
+|   105 | sanjiv | hr      | 2020-12-30 |  80600 |
++-------+--------+---------+------------+--------+
+5 rows in set (0.05 sec)
+
+mysql> select * from emp2 where doj='2024-02-12';
++-------+-------+---------+------------+--------+
+| empno | name  | dept    | doj        | salary |
++-------+-------+---------+------------+--------+
+|   103 | manju | finance | 2024-02-12 |  75600 |
++-------+-------+---------+------------+--------+
+1 row in set (0.01 sec)
+
+mysql> select adddate(current_date,interval 40 day);
++---------------------------------------+
+| adddate(current_date,interval 40 day) |
++---------------------------------------+
+| 2025-11-20                            |
++---------------------------------------+
+1 row in set (0.01 sec)
+
+mysql> select adddate(current_date,interval 10 day);
++---------------------------------------+
+| adddate(current_date,interval 10 day) |
++---------------------------------------+
+| 2025-10-21                            |
++---------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> select adddate(current_date,interval 5 year);
++---------------------------------------+
+| adddate(current_date,interval 5 year) |
++---------------------------------------+
+| 2030-10-11                            |
++---------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> select adddate(current_date,interval -5 year);
++----------------------------------------+
+| adddate(current_date,interval -5 year) |
++----------------------------------------+
+| 2020-10-11                             |
++----------------------------------------+
+1 row in set (0.01 sec)
+
+mysql> select adddate(current_date,interval -50 day);
++----------------------------------------+
+| adddate(current_date,interval -50 day) |
++----------------------------------------+
+| 2025-08-22                             |
++----------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> select adddate(current_date,interval -3 week);
++----------------------------------------+
+| adddate(current_date,interval -3 week) |
++----------------------------------------+
+| 2025-09-20                             |
++----------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> select * from emp2;
++-------+--------+---------+------------+--------+
+| empno | name   | dept    | doj        | salary |
++-------+--------+---------+------------+--------+
+|   101 | ramit  | admin   | 2025-10-10 |  34500 |
+|   102 | sanju  | hr      | 2018-11-25 |  64500 |
+|   103 | manju  | finance | 2024-02-12 |  75600 |
+|   104 | rohan  | admin   | 2024-02-01 |  76600 |
+|   105 | sanjiv | hr      | 2020-12-30 |  80600 |
++-------+--------+---------+------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select * from emp2 where(current_date,interval -3 week);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1
+mysql> select * from emp2 where(current_date,interval -3 week)
+    -> select * from emp2 where
+    -> doj<adddate(current_date,interval -1 year);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')
+select * from emp2 where
+doj<adddate(current_date,interval -1 year)' at line 1
+mysql> doj<adddate(current_date,interval -1 year);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'doj<adddate(current_date,interval -1 year)' at line 1
+mysql> select * from emp2 where
+    -> doj<adddate(current_date,interval -1 year);
++-------+--------+---------+------------+--------+
+| empno | name   | dept    | doj        | salary |
++-------+--------+---------+------------+--------+
+|   102 | sanju  | hr      | 2018-11-25 |  64500 |
+|   103 | manju  | finance | 2024-02-12 |  75600 |
+|   104 | rohan  | admin   | 2024-02-01 |  76600 |
+|   105 | sanjiv | hr      | 2020-12-30 |  80600 |
++-------+--------+---------+------------+--------+
+4 rows in set (0.01 sec)
+
+mysql> select * from emp2;
++-------+--------+---------+------------+--------+
+| empno | name   | dept    | doj        | salary |
++-------+--------+---------+------------+--------+
+|   101 | ramit  | admin   | 2025-10-10 |  34500 |
+|   102 | sanju  | hr      | 2018-11-25 |  64500 |
+|   103 | manju  | finance | 2024-02-12 |  75600 |
+|   104 | rohan  | admin   | 2024-02-01 |  76600 |
+|   105 | sanjiv | hr      | 2020-12-30 |  80600 |
++-------+--------+---------+------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select * from emp2 where
+    -> doj between adddate(current_date,interval -3 week)and
+    ->             adddate(current_date,interval -1 week);
+Empty set (0.01 sec)
+
+mysql> insert into emp2 value (106,'rajeev','finance','2025-10-01',20000);
+Query OK, 1 row affected (0.03 sec)
+
+mysql> select * from emp2;
++-------+--------+---------+------------+--------+
+| empno | name   | dept    | doj        | salary |
++-------+--------+---------+------------+--------+
+|   101 | ramit  | admin   | 2025-10-10 |  34500 |
+|   102 | sanju  | hr      | 2018-11-25 |  64500 |
+|   103 | manju  | finance | 2024-02-12 |  75600 |
+|   104 | rohan  | admin   | 2024-02-01 |  76600 |
+|   105 | sanjiv | hr      | 2020-12-30 |  80600 |
+|   106 | rajeev | finance | 2025-10-01 |  20000 |
++-------+--------+---------+------------+--------+
+6 rows in set (0.00 sec)
+
+mysql> select * from emp2 where
+    ->     -> doj between adddate(current_date,interval -3 week)and
+    ->     ->             adddate(current_date,interval -1 week);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-> doj between adddate(current_date,interval -3 week)and
+    ->             addd' at line 2
+mysql> select * from emp2 where
+    ->     -> doj between adddate(current_date,interval -3 week)and
+    ->
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-> doj between adddate(current_date,interval -3 week)and' at line 2
+mysql> select * from emp2 where
+    ->     -> doj between adddate(current_date,interval -3 week)and
+    ->     -> doj between adddate(current_date,interval -3 week)and
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-> doj between adddate(current_date,interval -3 week)and
+    -> doj between addd' at line 2
+mysql> select * from emp2 where
+    ->     -> doj between adddate(current_date,interval -3 week)and
+    ->     -> d;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-> doj between adddate(current_date,interval -3 week)and
+    -> d' at line 2
+mysql> select * from emp2 where
+    ->  doj between adddate(current_date,interval -3 week)and
+    ->              adddate(current_date,interval -1 week);
++-------+--------+---------+------------+--------+
+| empno | name   | dept    | doj        | salary |
++-------+--------+---------+------------+--------+
+|   106 | rajeev | finance | 2025-10-01 |  20000 |
++-------+--------+---------+------------+--------+
+1 row in set (0.00 sec)
+
+mysql> select datedeff('2004-10-17','2003-08-03');
+ERROR 1305 (42000): FUNCTION sql4pm.datedeff does not exist
+mysql> select datediff('2004-10-17','2003-08-03');
++-------------------------------------+
+| datediff('2004-10-17','2003-08-03') |
++-------------------------------------+
+|                                 441 |
++-------------------------------------+
+1 row in set (0.01 sec)
+
+mysql> select datediff('2003-10-17','2004-08-03');
++-------------------------------------+
+| datediff('2003-10-17','2004-08-03') |
++-------------------------------------+
+|                                -291 |
++-------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> select * from emp2;
++-------+--------+---------+------------+--------+
+| empno | name   | dept    | doj        | salary |
++-------+--------+---------+------------+--------+
+|   101 | ramit  | admin   | 2025-10-10 |  34500 |
+|   102 | sanju  | hr      | 2018-11-25 |  64500 |
+|   103 | manju  | finance | 2024-02-12 |  75600 |
+|   104 | rohan  | admin   | 2024-02-01 |  76600 |
+|   105 | sanjiv | hr      | 2020-12-30 |  80600 |
+|   106 | rajeev | finance | 2025-10-01 |  20000 |
++-------+--------+---------+------------+--------+
+6 rows in set (0.00 sec)
+
+mysql> select name, datediff(current_date,doj) as NoofDay from emp2;
++--------+---------+
+| name   | NoofDay |
++--------+---------+
+| ramit  |       1 |
+| sanju  |    2512 |
+| manju  |     607 |
+| rohan  |     618 |
+| sanjiv |    1746 |
+| rajeev |      10 |
++--------+---------+
+6 rows in set (0.00 sec)
+
+mysql> select name ,date_format(doj,"%d-%m-%y) from emp2;
+    "> select name ,date_format(doj,"%d-%m-%y) from emp2;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '%m-%y) from emp2' at line 2
+mysql> select name ,date_format(doj,"%D/%M/%Y) from emp2;
+    "> select name ,date_format(doj,"%D/%M/%Y) from emp2;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '%M/%Y) from emp2' at line 2
+mysql> select name , date_format(doj,"%a,%D/%M/%Y) from emp2;
+    "> select name , date_format(doj,"%a,%D/%M/%Y) from emp2;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '%D/%M/%Y) from emp2' at line 2
+mysql> select name , date_format(doj,"%a,%D/%M/%Y) from emp2;
+    ">
+    "> ;
+    "> ;
+    "> select * from emp2;
+    ">
+    ">
+    "> select name , date_format(doj,"%a,%D/%M/%Y) from emp2;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '%D/%M/%Y) from emp2' at line 8
+mysql> select * from emp2;
++-------+--------+---------+------------+--------+
+| empno | name   | dept    | doj        | salary |
++-------+--------+---------+------------+--------+
+|   101 | ramit  | admin   | 2025-10-10 |  34500 |
+|   102 | sanju  | hr      | 2018-11-25 |  64500 |
+|   103 | manju  | finance | 2024-02-12 |  75600 |
+|   104 | rohan  | admin   | 2024-02-01 |  76600 |
+|   105 | sanjiv | hr      | 2020-12-30 |  80600 |
+|   106 | rajeev | finance | 2025-10-01 |  20000 |
++-------+--------+---------+------------+--------+
+6 rows in set (0.00 sec)
+
+mysql> select max(doj) from emp2;
++------------+
+| max(doj)   |
++------------+
+| 2025-10-10 |
++------------+
+1 row in set (0.01 sec)
+
+mysql> select name, max(doj) from emp2 where doj=(select max(doj)from emp2);
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'sql4pm.emp2.name'; this is incompatible with sql_mode=only_full_group_by
+mysql> select name, doj from emp2 where doj=(select max(doj)from emp2);
++-------+------------+
+| name  | doj        |
++-------+------------+
+| ramit | 2025-10-10 |
++-------+------------+
+1 row in set (0.01 sec)
+
+mysql>mysql> select * from student;
++--------+----------+--------+--------+
+| rollno | name     | class  | fees   |
++--------+----------+--------+--------+
+|    111 | suyash   | b.tech |  25245 |
+|    111 | suya     | bsc    |  15345 |
+|    113 | raj      | b.tech |  25245 |
+|    114 | ramesh   | b.tech |  25245 |
+|    115 | ram      | m.tech |  25245 |
+|    117 | raju     | b.tech |  25245 |
+|    116 | ranjeet  | m.tech | 561330 |
+|    118 | Ansh     | b.tech | 561330 |
+|    120 | ritika   | msc    |  67000 |
+|    120 |   saloni | msc    |  67000 |
++--------+----------+--------+--------+
+10 rows in set (0.03 sec)
+
+mysql> select * from student limit 4;
++--------+--------+--------+-------+
+| rollno | name   | class  | fees  |
++--------+--------+--------+-------+
+|    111 | suyash | b.tech | 25245 |
+|    111 | suya   | bsc    | 15345 |
+|    113 | raj    | b.tech | 25245 |
+|    114 | ramesh | b.tech | 25245 |
++--------+--------+--------+-------+
+4 rows in set (0.01 sec)
+
+mysql> select * from student limit 3;
++--------+--------+--------+-------+
+| rollno | name   | class  | fees  |
++--------+--------+--------+-------+
+|    111 | suyash | b.tech | 25245 |
+|    111 | suya   | bsc    | 15345 |
+|    113 | raj    | b.tech | 25245 |
++--------+--------+--------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select * from student limit -3;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-3' at line 1
+mysql> select * from student limit 3,4;
++--------+---------+--------+--------+
+| rollno | name    | class  | fees   |
++--------+---------+--------+--------+
+|    114 | ramesh  | b.tech |  25245 |
+|    115 | ram     | m.tech |  25245 |
+|    117 | raju    | b.tech |  25245 |
+|    116 | ranjeet | m.tech | 561330 |
++--------+---------+--------+--------+
+4 rows in set (0.00 sec)
+
+mysql> select * from student limit 1,1;
++--------+------+-------+-------+
+| rollno | name | class | fees  |
++--------+------+-------+-------+
+|    111 | suya | bsc   | 15345 |
++--------+------+-------+-------+
+1 row in set (0.00 sec)
+
+mysql> select * from student limit 4,2;
++--------+------+--------+-------+
+| rollno | name | class  | fees  |
++--------+------+--------+-------+
+|    115 | ram  | m.tech | 25245 |
+|    117 | raju | b.tech | 25245 |
++--------+------+--------+-------+
+2 rows in set (0.00 sec)
+
+mysql> select * from student limit 3,3;
++--------+--------+--------+-------+
+| rollno | name   | class  | fees  |
++--------+--------+--------+-------+
+|    114 | ramesh | b.tech | 25245 |
+|    115 | ram    | m.tech | 25245 |
+|    117 | raju   | b.tech | 25245 |
++--------+--------+--------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select * from student limit ;

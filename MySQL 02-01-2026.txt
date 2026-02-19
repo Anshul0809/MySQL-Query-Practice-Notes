@@ -1,0 +1,346 @@
+MySQL 02-01-2026
+
+ADD Unique and primary key key and drop / notnull hatana /foreign key
+
+Alter TABLE orders
+ADD CONSTRAINT fk_personorder
+FOREIGN KEY (person id) REFERENCES person(personid)
+
+ADD CHECK
+ALTER TABLE tablename 
+ADD CONSTRAINT CHK_PERSONAGE CHECK(AGE>=18 AND CIty='bhopal');
+
+TO CHECK CONSTRAINT
+show create table stu4;
+
+default value
+ALTER TABLE person
+ALTER city SET DEFAUlT'bhopal'
+
+mysql> use Anshul;
+Database changed
+mysql> select * from student;
++--------+----------+----------+--------+-------+
+| rollno | name     | city     | fees   | class |
++--------+----------+----------+--------+-------+
+|    111 | ramit    | bhopal   |  34500 | btech |
+|    112 | chandini | bhopal   |  23000 | mtech |
+|    113 | vishal   | indore   |  45000 | btech |
+|    114 | ankit    | ujjain   |  55000 | msc   |
+|    115 | sanjay   | indore   |  26500 | msc   |
+|    116 | rohan    | satna    |  76500 | btech |
+|    117 | mayank   | jabalpur |  12500 | mtech |
+|    118 | anurag   | jabalpur |  45000 | mcom  |
+|    119 | pankaj   | satna    | 453000 | btech |
++--------+----------+----------+--------+-------+
+9 rows in set (0.04 sec)
+
+mysql> desc student;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| rollno | int         | YES  |     | NULL    |       |
+| name   | varchar(20) | YES  |     | NULL    |       |
+| city   | varchar(50) | YES  |     | NULL    |       |
+| fees   | int         | YES  |     | NULL    |       |
+| class  | varchar(50) | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+5 rows in set (0.03 sec)
+
+mysql> alter table student add unique rollno;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> alter table student add unique (rollno);
+Query OK, 0 rows affected (0.07 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student ;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| rollno | int         | YES  | UNI | NULL    |       |
+| name   | varchar(20) | YES  |     | NULL    |       |
+| city   | varchar(50) | YES  |     | NULL    |       |
+| fees   | int         | YES  |     | NULL    |       |
+| class  | varchar(50) | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> alter table student drop index rollno;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student ;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| rollno | int         | YES  |     | NULL    |       |
+| name   | varchar(20) | YES  |     | NULL    |       |
+| city   | varchar(50) | YES  |     | NULL    |       |
+| fees   | int         | YES  |     | NULL    |       |
+| class  | varchar(50) | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> alter table student add primary(rollno);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(rollno)' at line 1
+mysql> alter table student add primary key(rollno);
+Query OK, 0 rows affected (0.11 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student ;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| rollno | int         | NO   | PRI | NULL    |       |
+| name   | varchar(20) | YES  |     | NULL    |       |
+| city   | varchar(50) | YES  |     | NULL    |       |
+| fees   | int         | YES  |     | NULL    |       |
+| class  | varchar(50) | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> alter table student drop primary key;
+Query OK, 9 rows affected (0.09 sec)
+Records: 9  Duplicates: 0  Warnings: 0
+
+mysql> desc student ;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| rollno | int         | NO   |     | NULL    |       |
+| name   | varchar(20) | YES  |     | NULL    |       |
+| city   | varchar(50) | YES  |     | NULL    |       |
+| fees   | int         | YES  |     | NULL    |       |
+| class  | varchar(50) | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> select * from student ;
++--------+----------+----------+--------+-------+
+| rollno | name     | city     | fees   | class |
++--------+----------+----------+--------+-------+
+|    111 | ramit    | bhopal   |  34500 | btech |
+|    112 | chandini | bhopal   |  23000 | mtech |
+|    113 | vishal   | indore   |  45000 | btech |
+|    114 | ankit    | ujjain   |  55000 | msc   |
+|    115 | sanjay   | indore   |  26500 | msc   |
+|    116 | rohan    | satna    |  76500 | btech |
+|    117 | mayank   | jabalpur |  12500 | mtech |
+|    118 | anurag   | jabalpur |  45000 | mcom  |
+|    119 | pankaj   | satna    | 453000 | btech |
++--------+----------+----------+--------+-------+
+9 rows in set (0.00 sec)
+
+mysql> alter table student modify column rollno int;
+Query OK, 0 rows affected (0.13 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student ;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| rollno | int         | YES  |     | NULL    |       |
+| name   | varchar(20) | YES  |     | NULL    |       |
+| city   | varchar(50) | YES  |     | NULL    |       |
+| fees   | int         | YES  |     | NULL    |       |
+| class  | varchar(50) | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> create table stu4 (rollno int ,name varchar(20),class varchar(20));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> insert table stu4 value(111,'rachit','b.tech'),
+    -> (112,'chandni','m.tech'),
+    -> (113,'vishal','m.com'),
+    ->  (114,'rohan','m.com');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'table stu4 value(111,'rachit','b.tech'),
+(112,'chandni','m.tech'),
+(113,'vishal'' at line 1
+mysql> insert table stu4 value(111,'rachit','b.tech');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'table stu4 value(111,'rachit','b.tech')' at line 1
+mysql> insert  stu4 value(111,'rachit','b.tech');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert  stu4 value(112,'chandni','m.tech'),
+    -> (113,'vishal','m.com'),
+    ->  (114,'rohan','m.com');
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select * from stu4;
++--------+---------+--------+
+| rollno | name    | class  |
++--------+---------+--------+
+|    111 | rachit  | b.tech |
+|    112 | chandni | m.tech |
+|    113 | vishal  | m.com  |
+|    114 | rohan   | m.com  |
++--------+---------+--------+
+4 rows in set (0.00 sec)
+
+mysql> create table stu5 as select * from stu4;
+Query OK, 4 rows affected (0.03 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> select * from stu5;
++--------+---------+--------+
+| rollno | name    | class  |
++--------+---------+--------+
+|    111 | rachit  | b.tech |
+|    112 | chandni | m.tech |
+|    113 | vishal  | m.com  |
+|    114 | rohan   | m.com  |
++--------+---------+--------+
+4 rows in set (0.00 sec)
+
+mysql> alter table stu5 rename column rollno to sno;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from st4;
+ERROR 1146 (42S02): Table 'anshul.st4' doesn't exist
+mysql> select * from stu4;
++--------+---------+--------+
+| rollno | name    | class  |
++--------+---------+--------+
+|    111 | rachit  | b.tech |
+|    112 | chandni | m.tech |
+|    113 | vishal  | m.com  |
+|    114 | rohan   | m.com  |
++--------+---------+--------+
+4 rows in set (0.00 sec)
+
+mysql> select * from stu5;
++------+---------+--------+
+| sno  | name    | class  |
++------+---------+--------+
+|  111 | rachit  | b.tech |
+|  112 | chandni | m.tech |
+|  113 | vishal  | m.com  |
+|  114 | rohan   | m.com  |
++------+---------+--------+
+4 rows in set (0.00 sec)
+
+mysql> alter table stu4 add primary key  (rollno);
+Query OK, 0 rows affected (0.11 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> aletr table stu5
+    -> add constraint myfrn
+    -> foreign key(sno) references stu4(rollno);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'aletr table stu5
+add constraint myfrn
+foreign key(sno) references stu4(rollno)' at line 1
+mysql> aletr table stu5
+    -> alter table stu4 add primary key  (rollno);^C
+mysql> alter table stu5
+    -> add constraint myfrn
+    -> foreign key(sno) reference stu4(rollno);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'reference stu4(rollno)' at line 3
+mysql> alter table stu5
+    -> add constraint myfrn
+    -> foreign key(sno) references stu4(rollno);
+Query OK, 4 rows affected (0.11 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> desc stu5;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| sno   | int         | YES  | MUL | NULL    |       |
+| name  | varchar(20) | YES  |     | NULL    |       |
+| class | varchar(20) | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> alter table stu5
+    -> drop foreign key myfrl;
+ERROR 1091 (42000): Can't DROP 'myfrl'; check that column/key exists
+mysql> alter table stu5
+    -> drop foreign key myfrn;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from stu4;
++--------+---------+--------+
+| rollno | name    | class  |
++--------+---------+--------+
+|    111 | rachit  | b.tech |
+|    112 | chandni | m.tech |
+|    113 | vishal  | m.com  |
+|    114 | rohan   | m.com  |
++--------+---------+--------+
+4 rows in set (0.01 sec)
+
+mysql> desc stu4;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| rollno | int         | NO   | PRI | NULL    |       |
+| name   | varchar(20) | YES  |     | NULL    |       |
+| class  | varchar(20) | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> alter table stu4 add constraint mychk001
+    -> check(rollno>=111);
+Query OK, 4 rows affected (0.09 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> show create table stu4;
++-------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table | Create Table                                                                                                                                                                                                                                                         |
++-------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| stu4  | CREATE TABLE `stu4` (
+  `rollno` int NOT NULL,
+  `name` varchar(20) DEFAULT NULL,
+  `class` varchar(20) DEFAULT NULL,
+  PRIMARY KEY (`rollno`),
+  CONSTRAINT `mychk001` CHECK ((`rollno` >= 111))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++-------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.01 sec)
+
+mysql> alter table stu4 drop constraint mychk001:
+    -> alter table stu4 drop constraint mychk001;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ':
+alter table stu4 drop constraint mychk001' at line 1
+mysql> alter table stu4 drop constraint mychk001;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * fron stu4;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'fron stu4' at line 1
+mysql> select * from stu4;
++--------+---------+--------+
+| rollno | name    | class  |
++--------+---------+--------+
+|    111 | rachit  | b.tech |
+|    112 | chandni | m.tech |
+|    113 | vishal  | m.com  |
+|    114 | rohan   | m.com  |
++--------+---------+--------+
+4 rows in set (0.00 sec)
+
+mysql> desc stu4;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| rollno | int         | NO   | PRI | NULL    |       |
+| name   | varchar(20) | YES  |     | NULL    |       |
+| class  | varchar(20) | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> alter table stu4
+    -> alter class set default 'btech';
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table stu4
+    -> alter class drop default;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql>

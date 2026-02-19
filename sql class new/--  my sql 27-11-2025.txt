@@ -1,0 +1,44 @@
+--  my sql 27-11-2025
+use cybrom;
+select * from sql_t;
+select * from sql_tt;
+Alter table sql_tt Rename to sql_t;
+select * from sql_t;
+select emp_name,city from sql_t where city='mumbai';
+select * from sql_t where city='mumbai';
+select * from sql_t where city='delhi';
+select * from sql_t where city in('mumbai','pune','delhi');
+select emp_name from sql_t where department='hr';
+select * from sql_t;
+-- Aggregate function
+select sum(salary) from sql_t ;
+select max(salary) from sql_t;
+-- And operater
+select emp_name from sql_t where department='hr' and city='mumbai';
+select * from sql_t where department='hr' and city='mumbai';
+select emp_name from sql_t where salary>62000;
+select * from sql_t where city not in ('mumbai','delhi');
+-- between 
+select * from sql_t where salary between 50000 and 70000;
+
+-- Group by
+select department ,sum(salary) from sql_t group by department;
+select city ,sum(salary) from sql_t group by city;
+select department ,count(emp_name) from sql_t group by department;
+
+-- order by
+select department ,sum(salary) from sql_t group by department order by sum(salary);
+select department ,sum(salary) from sql_t group by department order by sum(salary) desc;
+select emp_name,max(salary) from sql_t group by emp_name order by max(salary) desc;
+
+-- limit 
+select emp_name,max(salary) from sql_t group by emp_name order by max(salary) desc limit 1;
+-- offset
+select emp_name,max(salary) from sql_t group by emp_name order by max(salary) desc limit 1 offset 2;
+select department,max(salary) from sql_t where department='hr';
+select count(emp_name) from sql_t;
+select * from sql_t order by emp_id desc limit 8 offset 2;
+
+
+
+

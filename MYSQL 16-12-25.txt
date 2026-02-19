@@ -1,0 +1,76 @@
+MYSQL 16-12-25
+mysql> use Anshul;
+Database changed
+mysql> select * from student ;'
++--------+----------+----------+--------+-------+
+| rollno | name     | city     | fees   | class |
++--------+----------+----------+--------+-------+
+|    111 | ramit    | bhopal   |  34500 | btech |
+|    112 | chandini | bhopal   |  23000 | mtech |
+|    113 | vishal   | indore   |  45000 | btech |
+|    114 | ankit    | ujjain   |  55000 | msc   |
+|    115 | sanjay   | indore   |  26500 | msc   |
+|    116 | rohan    | satna    |  76500 | btech |
+|    117 | mayank   | jabalpur |  12500 | mtech |
+|    118 | anurag   | jabalpur |  45000 | mcom  |
+|    119 | pankaj   | satna    | 453000 | btech |
++--------+----------+----------+--------+-------+
+9 rows in set (0.01 sec)
+
+    '> ^C
+mysql> select database ();
++-------------+
+| database () |
++-------------+
+| anshul      |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> create table emp (empno int(5),name varchar(10),dept varchar(10),city varchar(10),salary int);
+Query OK, 0 rows affected, 1 warning (0.03 sec)
+
+mysql> desc emp;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| empno  | int         | YES  |     | NULL    |       |
+| name   | varchar(10) | YES  |     | NULL    |       |
+| dept   | varchar(10) | YES  |     | NULL    |       |
+| city   | varchar(10) | YES  |     | NULL    |       |
+| salary | int         | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+5 rows in set (0.01 sec)
+
+mysql> insert into emp (empno,name,dept,city,salary)
+    -> value
+    -> (101,'rachit','admin','bhopal',26500);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into emp (empno,name,dept,city,salary)
+    -> values
+    -> (102,'ramesh','hr','indore',78500),
+    -> (103,'manju','finance','indore',13500),
+    -> (104,'rahul','finance','indore',89500),
+    -> (105,'ankit','hr','jabalpur',55500),
+    -> (106,'anurag','admin','bhopal',65500),
+    -> (107,'pankaj','finance','satna',95500),
+    -> (108,'mayank','hr','jabalpur',90500);
+Query OK, 7 rows affected (0.02 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+mysql> select * from emp;
++-------+--------+---------+----------+--------+
+| empno | name   | dept    | city     | salary |
++-------+--------+---------+----------+--------+
+|   101 | rachit | admin   | bhopal   |  26500 |
+|   102 | ramesh | hr      | indore   |  78500 |
+|   103 | manju  | finance | indore   |  13500 |
+|   104 | rahul  | finance | indore   |  89500 |
+|   105 | ankit  | hr      | jabalpur |  55500 |
+|   106 | anurag | admin   | bhopal   |  65500 |
+|   107 | pankaj | finance | satna    |  95500 |
+|   108 | mayank | hr      | jabalpur |  90500 |
++-------+--------+---------+----------+--------+
+8 rows in set (0.00 sec)
+
+mysql>

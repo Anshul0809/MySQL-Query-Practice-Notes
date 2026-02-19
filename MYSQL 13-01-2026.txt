@@ -1,0 +1,302 @@
+MYSQL 13-01-2026
+Prectice
+mysql> CREATE TABLE Sales (
+    ->     sale_id INT PRIMARY KEY,
+    ->     product_id INT,
+    ->     quantity_sold INT,
+    ->     sale_date DATE,
+    ->     total_price DECIMAL(10, 2)
+    -> );
+ERROR 1046 (3D000): No database selected
+mysql>
+mysql> -- Insert sample data into Sales table
+mysql>
+mysql> INSERT INTO Sales (sale_id, product_id, quantity_sold, sale_date, total_price) VALUES
+    -> (1, 101, 5, '2024-01-01', 2500.00),
+    -> (2, 102, 3, '2024-01-02', 900.00),
+    -> (3, 103, 2, '2024-01-02', 60.00),
+    -> (4, 104, 4, '2024-01-03', 80.00),
+    -> (5, 105, 6, '2024-01-03', 90.00);
+ERROR 1046 (3D000): No database selected
+mysql> use Anshul;
+Database changed
+mysql> CREATE TABLE Sales (
+    ->     sale_id INT PRIMARY KEY,
+    ->     product_id INT,
+    ->     quantity_sold INT,
+    ->     sale_date DATE,
+    ->     total_price DECIMAL(10, 2)
+    -> );
+Query OK, 0 rows affected (0.08 sec)
+
+mysql>
+mysql> -- Insert sample data into Sales table
+mysql>
+mysql> INSERT INTO Sales (sale_id, product_id, quantity_sold, sale_date, total_price) VALUES
+    -> (1, 101, 5, '2024-01-01', 2500.00),
+    -> (2, 102, 3, '2024-01-02', 900.00),
+    -> (3, 103, 2, '2024-01-02', 60.00),
+    -> (4, 104, 4, '2024-01-03', 80.00),
+    -> (5, 105, 6, '2024-01-03', 90.00);
+Query OK, 5 rows affected (0.02 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from sales;
++---------+------------+---------------+------------+-------------+
+| sale_id | product_id | quantity_sold | sale_date  | total_price |
++---------+------------+---------------+------------+-------------+
+|       1 |        101 |             5 | 2024-01-01 |     2500.00 |
+|       2 |        102 |             3 | 2024-01-02 |      900.00 |
+|       3 |        103 |             2 | 2024-01-02 |       60.00 |
+|       4 |        104 |             4 | 2024-01-03 |       80.00 |
+|       5 |        105 |             6 | 2024-01-03 |       90.00 |
++---------+------------+---------------+------------+-------------+
+5 rows in set (0.01 sec)
+
+mysql> CREATE TABLE Products (
+    ->     product_id INT PRIMARY KEY,
+    ->     product_name VARCHAR(100),
+    ->     category VARCHAR(50),
+    ->     unit_price DECIMAL(10, 2)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> -- Insert sample data into Products table
+mysql>
+mysql> INSERT INTO Products (product_id, product_name, category, unit_price) VALUES
+    -> (101, 'Laptop', 'Electronics', 500.00),
+    -> (102, 'Smartphone', 'Electronics', 300.00),
+    -> (103, 'Headphones', 'Electronics', 30.00),
+    -> (104, 'Keyboard', 'Electronics', 20.00),
+    -> (105, 'Mouse', 'Electronics', 15.00);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from products;
++------------+--------------+-------------+------------+
+| product_id | product_name | category    | unit_price |
++------------+--------------+-------------+------------+
+|        101 | Laptop       | Electronics |     500.00 |
+|        102 | Smartphone   | Electronics |     300.00 |
+|        103 | Headphones   | Electronics |      30.00 |
+|        104 | Keyboard     | Electronics |      20.00 |
+|        105 | Mouse        | Electronics |      15.00 |
++------------+--------------+-------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from sales;
++---------+------------+---------------+------------+-------------+
+| sale_id | product_id | quantity_sold | sale_date  | total_price |
++---------+------------+---------------+------------+-------------+
+|       1 |        101 |             5 | 2024-01-01 |     2500.00 |
+|       2 |        102 |             3 | 2024-01-02 |      900.00 |
+|       3 |        103 |             2 | 2024-01-02 |       60.00 |
+|       4 |        104 |             4 | 2024-01-03 |       80.00 |
+|       5 |        105 |             6 | 2024-01-03 |       90.00 |
++---------+------------+---------------+------------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from products;
++------------+--------------+-------------+------------+
+| product_id | product_name | category    | unit_price |
++------------+--------------+-------------+------------+
+|        101 | Laptop       | Electronics |     500.00 |
+|        102 | Smartphone   | Electronics |     300.00 |
+|        103 | Headphones   | Electronics |      30.00 |
+|        104 | Keyboard     | Electronics |      20.00 |
+|        105 | Mouse        | Electronics |      15.00 |
++------------+--------------+-------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> retrieve all column from the table^C
+mysql> select product_name,unit_price from products;
++--------------+------------+
+| product_name | unit_price |
++--------------+------------+
+| Laptop       |     500.00 |
+| Smartphone   |     300.00 |
+| Headphones   |      30.00 |
+| Keyboard     |      20.00 |
+| Mouse        |      15.00 |
++--------------+------------+
+5 rows in set (0.01 sec)
+
+mysql> 3^C
+mysql> select sale_id,sale_date from sales ;
++---------+------------+
+| sale_id | sale_date  |
++---------+------------+
+|       1 | 2024-01-01 |
+|       2 | 2024-01-02 |
+|       3 | 2024-01-02 |
+|       4 | 2024-01-03 |
+|       5 | 2024-01-03 |
++---------+------------+
+5 rows in set (0.00 sec)
+
+mysql> 4^C
+mysql> select * from sales where price>100;
+ERROR 1054 (42S22): Unknown column 'price' in 'where clause'
+mysql> select * from sales where unit_price>100;
+ERROR 1054 (42S22): Unknown column 'unit_price' in 'where clause'
+mysql> select * from sales where total_price>100;
++---------+------------+---------------+------------+-------------+
+| sale_id | product_id | quantity_sold | sale_date  | total_price |
++---------+------------+---------------+------------+-------------+
+|       1 |        101 |             5 | 2024-01-01 |     2500.00 |
+|       2 |        102 |             3 | 2024-01-02 |      900.00 |
++---------+------------+---------------+------------+-------------+
+2 rows in set (0.00 sec)
+
+mysql> 5^C
+mysql> select * from products where category="electronics";
++------------+--------------+-------------+------------+
+| product_id | product_name | category    | unit_price |
++------------+--------------+-------------+------------+
+|        101 | Laptop       | Electronics |     500.00 |
+|        102 | Smartphone   | Electronics |     300.00 |
+|        103 | Headphones   | Electronics |      30.00 |
+|        104 | Keyboard     | Electronics |      20.00 |
+|        105 | Mouse        | Electronics |      15.00 |
++------------+--------------+-------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> 6^C
+mysql> SELECT sale_id, total_price
+    -> FROM Sales
+    -> WHERE sale_date = '2024-01-03';
++---------+-------------+
+| sale_id | total_price |
++---------+-------------+
+|       4 |       80.00 |
+|       5 |       90.00 |
++---------+-------------+
+2 rows in set (0.00 sec)
+
+mysql> 7^C
+mysql> SELECT product_id, product_name
+    -> FROM Products
+    -> WHERE unit_price > 100;
++------------+--------------+
+| product_id | product_name |
++------------+--------------+
+|        101 | Laptop       |
+|        102 | Smartphone   |
++------------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT SUM(sale_amount) AS total_revenue
+    -> FROM sales;
+ERROR 1054 (42S22): Unknown column 'sale_amount' in 'field list'
+mysql> select sum(total_price) as total_revenue from sales;
++---------------+
+| total_revenue |
++---------------+
+|       3630.00 |
++---------------+
+1 row in set (0.01 sec)
+
+mysql>
+mysql> SELECT
+    ->     product_id,
+    ->     product_name,
+    ->     unit_price AS revenue
+    -> FROM products;
++------------+--------------+---------+
+| product_id | product_name | revenue |
++------------+--------------+---------+
+|        101 | Laptop       |  500.00 |
+|        102 | Smartphone   |  300.00 |
+|        103 | Headphones   |   30.00 |
+|        104 | Keyboard     |   20.00 |
+|        105 | Mouse        |   15.00 |
++------------+--------------+---------+
+5 rows in set (0.01 sec)
+
+mysql> SELECT
+    ->     ->     product_id,
+    ->     ->     product_name,
+    ->     ->     unit_price AS revenue
+    -> ^C
+mysql> select avg(unit_price) as avrage_unit_price;
+ERROR 1054 (42S22): Unknown column 'unit_price' in 'field list'
+mysql> select avg(unit_price) as avrage_unit_price from products;
++-------------------+
+| avrage_unit_price |
++-------------------+
+|        173.000000 |
++-------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT SUM(quantity_sold) AS total_quantity_sold
+    -> FROM sales;
++---------------------+
+| total_quantity_sold |
++---------------------+
+|                  20 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT
+    ->     sale_date,
+    ->     COUNT(*) AS total_sales
+    -> FROM sales
+    -> GROUP BY sale_date;
++------------+-------------+
+| sale_date  | total_sales |
++------------+-------------+
+| 2024-01-01 |           1 |
+| 2024-01-02 |           2 |
+| 2024-01-03 |           2 |
++------------+-------------+
+3 rows in set (0.00 sec)
+
+mysql> select sales_date,count(*) as total_sales from sales group by sale_date order by sales_date;
+ERROR 1054 (42S22): Unknown column 'sales_date' in 'field list'
+mysql> select sales_date,count(*) as total_sale from sales group by sales_date order by sales_date;
+ERROR 1054 (42S22): Unknown column 'sales_date' in 'field list'
+mysql> select sale_date,count(*) as total_sale from sales group by sale_date order by sale_date;
++------------+------------+
+| sale_date  | total_sale |
++------------+------------+
+| 2024-01-01 |          1 |
+| 2024-01-02 |          2 |
+| 2024-01-03 |          2 |
++------------+------------+
+3 rows in set (0.01 sec)
+
+mysql> select product_name,unit_price from products order by unit_price desc limit 1:
+    -> select product_name,unit_price from products order by unit_price desc limit 1 ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ':
+select product_name,unit_price from products order by unit_price desc limit 1' at line 1
+mysql> SELECT product_name, unit_price
+    -> FROM products
+    -> ORDER BY unit_price DESC
+    -> LIMIT 1;
++--------------+------------+
+| product_name | unit_price |
++--------------+------------+
+| Laptop       |     500.00 |
++--------------+------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT product_name, unit_price FROM products  ORDER BY unit_price DESC  LIMIT 1;
++--------------+------------+
+| product_name | unit_price |
++--------------+------------+
+| Laptop       |     500.00 |
++--------------+------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT product_name, unit_price
+    -> FROM products
+    -> WHERE unit_price = (SELECT MAX(unit_price) FROM products);
++--------------+------------+
+| product_name | unit_price |
++--------------+------------+
+| Laptop       |     500.00 |
++--------------+------------+
+1 row in set (0.01 sec)
+
+mysql>

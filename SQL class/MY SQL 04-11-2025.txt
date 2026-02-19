@@ -1,0 +1,164 @@
+MY SQL 04-11-2025
+
+mysql> create  table myt1_log (rollno int,action varchar(10),time timestamp default current_timestamp());
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> create table myt1 (rollno int,name varchar(10),subject varchar(10));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> desc myt1;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| rollno  | int         | YES  |     | NULL    |       |
+| name    | varchar(10) | YES  |     | NULL    |       |
+| subject | varchar(10) | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+3 rows in set (0.02 sec)
+
+mysql> desc myt1_log;
++--------+-------------+------+-----+-------------------+-------------------+
+| Field  | Type        | Null | Key | Default           | Extra             |
++--------+-------------+------+-----+-------------------+-------------------+
+| rollno | int         | YES  |     | NULL              |                   |
+| action | varchar(10) | YES  |     | NULL              |                   |
+| time   | timestamp   | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++--------+-------------+------+-----+-------------------+-------------------+
+3 rows in set (0.00 sec)
+
+mysql> delimiter @;
+mysql> create trigger mytrg1
+    -> before insert on myt1
+    -> for each row
+    -> begin
+    -> insert into myt1_log(rollno,action) values (NEW.rollno,'insert');
+    -> end @
+    -> end @;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '@
+end' at line 6
+mysql> delimiter ;
+mysql> delimiter @
+mysql> create trigger mytrg1
+    -> before insert on myt1
+    -> for each row
+    -> begin
+    -> insert into myt1_log(rollno,action) values (NEW.rollno,'insert');
+    -> end @
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> insert into myt1 (rollno,name,subject)
+    -> value
+    -> (001,'Anshul','btech');
+    -> @
+Query OK, 1 row affected (0.01 sec)
+
+mysql> delimiter;
+    -> delimiter ;
+    -> c^
+    -> ^c
+    -> @
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'delimiter;delimiter ;c^
+^c' at line 1
+mysql> delimiter ;
+mysql> show table myt1_log;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'myt1_log' at line 1
+mysql> show table  myt1_log;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'myt1_log' at line 1
+mysql> select * from myt1_log;
++--------+--------+---------------------+
+| rollno | action | time                |
++--------+--------+---------------------+
+|      1 | insert | 2025-11-04 17:01:24 |
++--------+--------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> insert into myt1 (rollno,name,subject)
+    -> value
+    -> (002,'suyahs','btech')
+    -> (003,'shivani','btech')
+    -> (004,'rahul','btech');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(003,'shivani','btech')
+(004,'rahul','btech')' at line 4
+mysql> insert into myt1 (rollno,name,subject)
+    -> value
+    -> (002,'suyahs','btech'),
+    -> (003,'shivani','btech'),
+    -> (004,'rahul','btech');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select * from myt1;
++--------+---------+---------+
+| rollno | name    | subject |
++--------+---------+---------+
+|      1 | Anshul  | btech   |
+|      2 | suyahs  | btech   |
+|      3 | shivani | btech   |
+|      4 | rahul   | btech   |
++--------+---------+---------+
+4 rows in set (0.00 sec)
+
+mysql> select * from myt1_log;
++--------+--------+---------------------+
+| rollno | action | time                |
++--------+--------+---------------------+
+|      1 | insert | 2025-11-04 17:01:24 |
+|      2 | insert | 2025-11-04 17:08:37 |
+|      3 | insert | 2025-11-04 17:08:37 |
+|      4 | insert | 2025-11-04 17:08:37 |
++--------+--------+---------------------+
+4 rows in set (0.00 sec)
+
+mysql> delimiter @
+mysql> create trigger mytrg2
+    -> after delete on myt1
+    -> for each row
+    -> begin
+    -> insert into myt1_log (rollno,action) values(old.rollno,'deleted');
+    -> end @
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> delimiter ;
+mysql> select * from myt1;
++--------+---------+---------+
+| rollno | name    | subject |
++--------+---------+---------+
+|      1 | Anshul  | btech   |
+|      2 | suyahs  | btech   |
+|      3 | shivani | btech   |
+|      4 | rahul   | btech   |
++--------+---------+---------+
+4 rows in set (0.00 sec)
+
+mysql> delete from myt1 where rollno=3;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> select * from myt1_log;
++--------+---------+---------------------+
+| rollno | action  | time                |
++--------+---------+---------------------+
+|      1 | insert  | 2025-11-04 17:01:24 |
+|      2 | insert  | 2025-11-04 17:08:37 |
+|      3 | insert  | 2025-11-04 17:08:37 |
+|      4 | insert  | 2025-11-04 17:08:37 |
+|      3 | deleted | 2025-11-04 17:15:29 |
++--------+---------+---------------------+
+5 rows in set (0.00 sec)
+
+mysql> delete from myt1 where rollno=2;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from myt1_log;
++--------+---------+---------------------+
+| rollno | action  | time                |
++--------+---------+---------------------+
+|      1 | insert  | 2025-11-04 17:01:24 |
+|      2 | insert  | 2025-11-04 17:08:37 |
+|      3 | insert  | 2025-11-04 17:08:37 |
+|      4 | insert  | 2025-11-04 17:08:37 |
+|      3 | deleted | 2025-11-04 17:15:29 |
+|      2 | deleted | 2025-11-04 17:17:01 |
++--------+---------+---------------------+
+6 rows in set (0.00 sec)
+
+mysql>

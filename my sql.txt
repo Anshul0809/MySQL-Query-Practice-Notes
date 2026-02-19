@@ -1,0 +1,16 @@
+my sql
+
+base
+ 
+data-data is called raw information (datum-data)
+
+database-databse is a collection of table
+
+table -collection of rows and columns is called a table (entity=table name)
+
+column-collection of similar kinds of data is called a column and it is also called attribute or field.
+
+row-collection of different kinds of data is called a row or meaningfull information is called a row it is also called tuple or record.
+
+cell-intersection of row and column is called a cell.
+

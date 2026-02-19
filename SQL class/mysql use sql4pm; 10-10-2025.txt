@@ -1,0 +1,536 @@
+mysql> use sql4pm;
+Database changed
+mysql> select * from table
+    -> select * from table;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'table
+select * from table' at line 1
+mysql> select * from Student;
++--------+---------+--------+--------+
+| rollno | name    | class  | fees   |
++--------+---------+--------+--------+
+|    111 | suyash  | b.tech |  25245 |
+|    111 | suya    | bsc    |  15345 |
+|    113 | raj     | b.tech |  25245 |
+|    114 | ramesh  | b.tech |  25245 |
+|    115 | ram     | m.tech |  25245 |
+|    117 | raju    | b.tech |  25245 |
+|    116 | ranjeet | m.tech | 561330 |
+|    118 | Ansh    | b.tech | 561330 |
++--------+---------+--------+--------+
+8 rows in set (0.06 sec)
+
+mysql> create table emp2 (empno int,name varchar(10),dept varchar(10),doj data,salary int);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'data,salary int)' at line 1
+mysql> create table emp2 (empno int,name varchar(10),dept varchar(10),doj date, salary int);
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> insert into emp2 value (101,'ramit','admin','2025-10-10',34500);
+Query OK, 1 row affected (0.03 sec)
+
+mysql> insert into emp2 value (102,'sanju','hr','2018-11-25',64500);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp2 value (103,'manju','finance','2024-02-12',75600);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp2 value (104,'rohan','admin','2024-02-01',76600);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp2 value (105,'sanjiv','hr','2020-12-30',80600);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from student;
++--------+---------+--------+--------+
+| rollno | name    | class  | fees   |
++--------+---------+--------+--------+
+|    111 | suyash  | b.tech |  25245 |
+|    111 | suya    | bsc    |  15345 |
+|    113 | raj     | b.tech |  25245 |
+|    114 | ramesh  | b.tech |  25245 |
+|    115 | ram     | m.tech |  25245 |
+|    117 | raju    | b.tech |  25245 |
+|    116 | ranjeet | m.tech | 561330 |
+|    118 | Ansh    | b.tech | 561330 |
++--------+---------+--------+--------+
+8 rows in set (0.00 sec)
+
+mysql> select * from emp2;
++-------+--------+---------+------------+--------+
+| empno | name   | dept    | doj        | salary |
++-------+--------+---------+------------+--------+
+|   101 | ramit  | admin   | 2025-10-10 |  34500 |
+|   102 | sanju  | hr      | 2018-11-25 |  64500 |
+|   103 | manju  | finance | 2024-02-12 |  75600 |
+|   104 | rohan  | admin   | 2024-02-01 |  76600 |
+|   105 | sanjiv | hr      | 2020-12-30 |  80600 |
++-------+--------+---------+------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> update name="sanjeev" from student where empno=105;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '="sanjeev" from student where empno=105' at line 1
+mysql> select * from student;
++--------+---------+--------+--------+
+| rollno | name    | class  | fees   |
++--------+---------+--------+--------+
+|    111 | suyash  | b.tech |  25245 |
+|    111 | suya    | bsc    |  15345 |
+|    113 | raj     | b.tech |  25245 |
+|    114 | ramesh  | b.tech |  25245 |
+|    115 | ram     | m.tech |  25245 |
+|    117 | raju    | b.tech |  25245 |
+|    116 | ranjeet | m.tech | 561330 |
+|    118 | Ansh    | b.tech | 561330 |
++--------+---------+--------+--------+
+8 rows in set (0.00 sec)
+
+mysql> select concat(name,class) from student;
++--------------------+
+| concat(name,class) |
++--------------------+
+| suyashb.tech       |
+| suyabsc            |
+| rajb.tech          |
+| rameshb.tech       |
+| ramm.tech          |
+| rajub.tech         |
+| ranjeetm.tech      |
+| Anshb.tech         |
++--------------------+
+8 rows in set (0.01 sec)
+
+mysql> select concat(name,'-'class) from student;
+ERROR 1583 (42000): Incorrect parameters in the call to native function 'concat'
+mysql> select concat("Mr.",name) from student;
++--------------------+
+| concat("Mr.",name) |
++--------------------+
+| Mr.suyash          |
+| Mr.suya            |
+| Mr.raj             |
+| Mr.ramesh          |
+| Mr.ram             |
+| Mr.raju            |
+| Mr.ranjeet         |
+| Mr.Ansh            |
++--------------------+
+8 rows in set (0.01 sec)
+
+mysql> select * from emp2;
++-------+--------+---------+------------+--------+
+| empno | name   | dept    | doj        | salary |
++-------+--------+---------+------------+--------+
+|   101 | ramit  | admin   | 2025-10-10 |  34500 |
+|   102 | sanju  | hr      | 2018-11-25 |  64500 |
+|   103 | manju  | finance | 2024-02-12 |  75600 |
+|   104 | rohan  | admin   | 2024-02-01 |  76600 |
+|   105 | sanjiv | hr      | 2020-12-30 |  80600 |
++-------+--------+---------+------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select lower(name) from student;
++-------------+
+| lower(name) |
++-------------+
+| suyash      |
+| suya        |
+| raj         |
+| ramesh      |
+| ram         |
+| raju        |
+| ranjeet     |
+| ansh        |
++-------------+
+8 rows in set (0.01 sec)
+
+mysql> select upper(name) from student;
++-------------+
+| upper(name) |
++-------------+
+| SUYASH      |
+| SUYA        |
+| RAJ         |
+| RAMESH      |
+| RAM         |
+| RAJU        |
+| RANJEET     |
+| ANSH        |
++-------------+
+8 rows in set (0.01 sec)
+
+mysql> select lcase(name) from student;
++-------------+
+| lcase(name) |
++-------------+
+| suyash      |
+| suya        |
+| raj         |
+| ramesh      |
+| ram         |
+| raju        |
+| ranjeet     |
+| ansh        |
++-------------+
+8 rows in set (0.00 sec)
+
+mysql> select ucase(name) from student;
++-------------+
+| ucase(name) |
++-------------+
+| SUYASH      |
+| SUYA        |
+| RAJ         |
+| RAMESH      |
+| RAM         |
+| RAJU        |
+| RANJEET     |
+| ANSH        |
++-------------+
+8 rows in set (0.00 sec)
+
+mysql> select sudstr("vanshika pandey",3,4);
+ERROR 1305 (42000): FUNCTION sql4pm.sudstr does not exist
+mysql> select substr("vanshika pandey",3,4);
++-------------------------------+
+| substr("vanshika pandey",3,4) |
++-------------------------------+
+| nshi                          |
++-------------------------------+
+1 row in set (0.01 sec)
+
+mysql> select substr("fkmaimurkhhooachtem",3,11);
++------------------------------------+
+| substr("fkmaimurkhhooachtem",3,11) |
++------------------------------------+
+| maimurkhhoo                        |
++------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> select * from student ;
++--------+---------+--------+--------+
+| rollno | name    | class  | fees   |
++--------+---------+--------+--------+
+|    111 | suyash  | b.tech |  25245 |
+|    111 | suya    | bsc    |  15345 |
+|    113 | raj     | b.tech |  25245 |
+|    114 | ramesh  | b.tech |  25245 |
+|    115 | ram     | m.tech |  25245 |
+|    117 | raju    | b.tech |  25245 |
+|    116 | ranjeet | m.tech | 561330 |
+|    118 | Ansh    | b.tech | 561330 |
++--------+---------+--------+--------+
+8 rows in set (0.00 sec)
+
+mysql> select substr(name,2,4) from student;
++------------------+
+| substr(name,2,4) |
++------------------+
+| uyas             |
+| uya              |
+| aj               |
+| ames             |
+| am               |
+| aju              |
+| anje             |
+| nsh              |
++------------------+
+8 rows in set (0.00 sec)
+
+mysql> select * from student
+    -> select * from student;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select * from student' at line 2
+mysql> select * from student;
++--------+---------+--------+--------+
+| rollno | name    | class  | fees   |
++--------+---------+--------+--------+
+|    111 | suyash  | b.tech |  25245 |
+|    111 | suya    | bsc    |  15345 |
+|    113 | raj     | b.tech |  25245 |
+|    114 | ramesh  | b.tech |  25245 |
+|    115 | ram     | m.tech |  25245 |
+|    117 | raju    | b.tech |  25245 |
+|    116 | ranjeet | m.tech | 561330 |
+|    118 | Ansh    | b.tech | 561330 |
++--------+---------+--------+--------+
+8 rows in set (0.00 sec)
+
+mysql> insert into student values(120, 'ritika','msc',67000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into student values(120,  '  saloni','msc',67000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from student;
++--------+----------+--------+--------+
+| rollno | name     | class  | fees   |
++--------+----------+--------+--------+
+|    111 | suyash   | b.tech |  25245 |
+|    111 | suya     | bsc    |  15345 |
+|    113 | raj      | b.tech |  25245 |
+|    114 | ramesh   | b.tech |  25245 |
+|    115 | ram      | m.tech |  25245 |
+|    117 | raju     | b.tech |  25245 |
+|    116 | ranjeet  | m.tech | 561330 |
+|    118 | Ansh     | b.tech | 561330 |
+|    120 | ritika   | msc    |  67000 |
+|    120 |   saloni | msc    |  67000 |
++--------+----------+--------+--------+
+10 rows in set (0.00 sec)
+
+mysql> select trim(name) from student;
++------------+
+| trim(name) |
++------------+
+| suyash     |
+| suya       |
+| raj        |
+| ramesh     |
+| ram        |
+| raju       |
+| ranjeet    |
+| Ansh       |
+| ritika     |
+| saloni     |
++------------+
+10 rows in set (0.01 sec)
+
+mysql> select length(name) from student;
++--------------+
+| length(name) |
++--------------+
+|            6 |
+|            4 |
+|            3 |
+|            6 |
+|            3 |
+|            4 |
+|            7 |
+|            4 |
+|            6 |
+|            8 |
++--------------+
+10 rows in set (0.01 sec)
+
+mysql> select length(trim(name)) from student;
++--------------------+
+| length(trim(name)) |
++--------------------+
+|                  6 |
+|                  4 |
+|                  3 |
+|                  6 |
+|                  3 |
+|                  4 |
+|                  7 |
+|                  4 |
+|                  6 |
+|                  6 |
++--------------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT MOD(5,20;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> SELECT MOD(5,2);
++----------+
+| MOD(5,2) |
++----------+
+|        1 |
++----------+
+1 row in set (0.01 sec)
+
+mysql> SELECT MOD(15,3);
++-----------+
+| MOD(15,3) |
++-----------+
+|         0 |
++-----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MOD(15,3);
++-----------+
+| MOD(15,3) |
++-----------+
+|         0 |
++-----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT power(3,3);
++------------+
+| power(3,3) |
++------------+
+|         27 |
++------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT power(4,3);
++------------+
+| power(4,3) |
++------------+
+|         64 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT power(5,4);
++------------+
+| power(5,4) |
++------------+
+|        625 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT power(8,3);
++------------+
+| power(8,3) |
++------------+
+|        512 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT power(9,3);
++------------+
+| power(9,3) |
++------------+
+|        729 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT power(9,3);^C
+mysql> select round (346.4356);
++------------------+
+| round (346.4356) |
++------------------+
+|              346 |
++------------------+
+1 row in set (0.00 sec)
+
+mysql> select round (346.5356);
++------------------+
+| round (346.5356) |
++------------------+
+|              347 |
++------------------+
+1 row in set (0.00 sec)
+
+mysql> select round (346.5356,2);
++--------------------+
+| round (346.5356,2) |
++--------------------+
+|             346.54 |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql> select round (346.5356,2);
++--------------------+
+| round (346.5356,2) |
++--------------------+
+|             346.54 |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql> select sign(456);
++-----------+
+| sign(456) |
++-----------+
+|         1 |
++-----------+
+1 row in set (0.01 sec)
+
+mysql> select sign(-456);
++------------+
+| sign(-456) |
++------------+
+|         -1 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> select sqrt(81);
++----------+
+| sqrt(81) |
++----------+
+|        9 |
++----------+
+1 row in set (0.01 sec)
+
+mysql> select sqrt(10);
++--------------------+
+| sqrt(10)           |
++--------------------+
+| 3.1622776601683795 |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql> select truncat(345.7899);
+ERROR 1305 (42000): FUNCTION sql4pm.truncat does not exist
+mysql> select truncate(345.7899);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1
+mysql> select truncate(345.7899,0);
++----------------------+
+| truncate(345.7899,0) |
++----------------------+
+|                  345 |
++----------------------+
+1 row in set (0.00 sec)
+
+mysql> select truncate(345.7899,1);
++----------------------+
+| truncate(345.7899,1) |
++----------------------+
+|                345.7 |
++----------------------+
+1 row in set (0.00 sec)
+
+mysql> select * from student
+    -> select * from student;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select * from student' at line 2
+mysql> select * from student;
++--------+----------+--------+--------+
+| rollno | name     | class  | fees   |
++--------+----------+--------+--------+
+|    111 | suyash   | b.tech |  25245 |
+|    111 | suya     | bsc    |  15345 |
+|    113 | raj      | b.tech |  25245 |
+|    114 | ramesh   | b.tech |  25245 |
+|    115 | ram      | m.tech |  25245 |
+|    117 | raju     | b.tech |  25245 |
+|    116 | ranjeet  | m.tech | 561330 |
+|    118 | Ansh     | b.tech | 561330 |
+|    120 | ritika   | msc    |  67000 |
+|    120 |   saloni | msc    |  67000 |
++--------+----------+--------+--------+
+10 rows in set (0.00 sec)
+
+mysql> select max(fees) from student;
++-----------+
+| max(fees) |
++-----------+
+|    561330 |
++-----------+
+1 row in set (0.02 sec)
+
+mysql> select sum(fees) from student;
++-----------+
+| sum(fees) |
++-----------+
+|   1398230 |
++-----------+
+1 row in set (0.00 sec)
+
+mysql> select sum(fees) as "total Amount"from student;
++--------------+
+| total Amount |
++--------------+
+|      1398230 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> select count(fees) from student;
++-------------+
+| count(fees) |
++-------------+
+|          10 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> select avr(fees) from student;
+ERROR 1305 (42000): FUNCTION sql4pm.avr does not exist
+mysql> Average
+    ->

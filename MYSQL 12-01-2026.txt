@@ -1,0 +1,99 @@
+MYSQL 12-01-2026
+
+NORMALIZATION
+1.1.NORMAL FOrm
+2.2nf
+3.3nf
+4.3-1/2 BCNF(BOYCEE codd normal form
+5.4bf with multivalued dependancy
+6.5nf with join dependency
+
+first normal form
+As per rule of first normal form
+.ab attribute (column)of a table cannot hold multiple values
+.it should hold of an atomic values
+.each record need to be unique
+
+Atomic value 
+An atomic value is a value than cannot be divided
+
+                        Employee table                    
+emp_id     name       mobilesno            dept
+E1001      john       3343434              sales
+E1002      smith      5454,54547           purches
+E1003      kim        54531,4354           it
+E1004      Arnold     5654684              sales
+E1005      Moba       56464                Account
+
+After 1normal form normalization
+
+emp_id     name       mobilesno            dept
+E1001      john       3343434              sales
+E1002      smith      54547               purches
+E1002      smith      5454                purches
+E1003      kim        54531                it
+E1003      kim        4354                 it
+E1004      Arnold     5654684              sales
+E1005      Moba       56464                Account
+
+2nd normal form
+
+.it should be in the first normal form
+.All non-key attributed are fully function dependent on the primary key . in simple word
+should not have partial dependency
+
+emp-id    qualification    Age
+111        MA              38
+111        btehc              38
+222        mca              38
+333        Ms              40
+333        Mba              40
+
+primary/composite key:emp_id + qualilicATION  age=non key attribute
+
+
+After second normal form
+.to make the table complies with 2nf we can break it in two tgable like this
+ emp_id   age                         emp_id            qualification 
+111        38                         111                    ma
+222        38    relationship         111                     btech
+333        40      1:many             222                   mca
+                                      333                    ms
+                                      333                      mba
+
+1st nf
+.it should hold only atomic values
+.each record need to be unique
+2nd nf
+.non-key attribute should depend on single key
+
+
+3rd normal form
+.it in second normal form'
+. there is no transitive dependency
+. A transitive function dependency is when changing a non key column,might cause any of the otherb non-key column change 
+
+emp_id  name    zip      city
+E100    harry   20101    Noida
+E100    harry   20101    Noida
+E100    harry   20101    Noida
+E100    harry   20101    Noida
+E100    harry   20101    Noida
+
+After 3rd normal form
+emp table
+emp_id  name    zip      
+E100    harry   20101    
+E100    harry   20101    
+E100    harry   20101    
+E100    harry   20101    
+E100    harry   20101
+
+zip table
+
+   zip      city
+20101    Noida
+20101    Noida
+20101    Noida
+20101    Noida
+20101    Noida

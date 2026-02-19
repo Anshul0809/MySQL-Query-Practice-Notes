@@ -1,0 +1,34 @@
+my sql new 26-11-2025
+use cybrom;
+create table sql_t( emp_id int(10),emp_name varchar(100),department varchar(10),salary int,city varchar(100));
+insert into sql_t (emp_id,emp_name,department,salary,city)
+value
+(101,'Rahul Mehta','HR',55000,'Mumbai'),
+(102,'Sneha Patel','IT',75000,'Pune'),
+(103,'Amit Sharma','Finance',62000,'Delhi'),
+(104,'Neha Singh','IT',82000,'Mumbai'),
+(105,'Rajat Verma','HR',50000,'Chennai'),
+(106,'Pooja Das','Finance',	72000,'Pune'),
+(107,'Karan Gupta','IT',88000,'Delhi'),
+(108,'Deepa Joshi',	'Marketing',61000,'Mumbai'),
+(109,'Ravi Kumar','HR',56000,'Delhi'),
+(110,'Nisha Reddy','IT',70000,'	Hyderabad');
+select * from sql_t;
+-- Alter to add column 
+alter table sql_t add column joinin_date date;
+-- rename the column
+alter table sql_t rename column joinin_date to j_date;
+select * from sql_t;
+-- Rename table 
+ Alter table sql_t Rename to sql_tt;
+ set sql_safe_updates=0;
+ -- update j_date 
+ update sql_tt set j_date='2024-02-11' where city='Mumbai';
+select * from sql_tt;
+update sql_tt set j_date='2024-02-12' where city='pune';
+update sql_tt set j_date='2024-02-13' where city='delhi';
+select * from sql_tt where j_date is null;
+-- drop the column
+alter table sql_tt drop column j_date;
+select salary*1.25 sql_tt;
+select * from sql_tt;
